@@ -736,6 +736,27 @@ body{background:
   .tabbar button[aria-current="page"]{background:var(--violet-grad)!important;color:#fff!important;box-shadow:0 8px 18px rgba(108,92,231,.38)}
   .main{padding-bottom:calc(110px + env(safe-area-inset-bottom,0px))}
 }
+/* ===== v10.1 course-colour menus: every course chip, list row and the active tab carry the course colour ===== */
+.chip.c{background:var(--c-bg);color:var(--c);border-color:transparent;font-weight:600}
+.chip.c:not(:has(.dot))::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;flex:none}
+.chip.c[aria-pressed="true"]{background:var(--c);color:#fff;border-color:transparent;box-shadow:0 6px 14px color-mix(in srgb,var(--c) 35%,transparent)}
+:root[data-theme="dark"] .chip.c[aria-pressed="true"]{color:#0A0E18}
+.ctab{background:var(--c-bg);border-color:transparent;color:var(--c)}
+.ctab[aria-selected="true"]{background:var(--c);color:#fff;border-color:transparent}
+.ctab[aria-selected="true"] i{background:#fff;opacity:.6}
+.ptask,.lrow,.linkrow{background:var(--surface);border-color:transparent;box-shadow:inset -4px 0 0 var(--c,var(--brand)),var(--shadow)}
+.ptask.on{background:var(--ok-bg);box-shadow:inset -4px 0 0 var(--ok)}
+.lrow.next{box-shadow:inset -4px 0 0 var(--c),0 0 0 3px color-mix(in srgb,var(--c) 18%,transparent)}
+.lrow.full{box-shadow:inset -4px 0 0 var(--c)}
+.tabbar,.nav{--c:var(--brand)}
+:root[data-theme="dark"] :is(.ctab[aria-selected="true"],.tabbar button[aria-current="page"],.nav button[aria-current="page"]){color:#0A0E18!important}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) :is(.chip.c[aria-pressed="true"],.ctab[aria-selected="true"],.tabbar button[aria-current="page"],.nav button[aria-current="page"]){color:#0A0E18!important}}
+
+.nav button[aria-current="page"]{background:var(--c)!important;color:#fff!important}
+@media (max-width:860px){
+  .tabbar button{color:var(--muted)}
+  .tabbar button[aria-current="page"]{background:var(--c)!important;color:#fff!important;box-shadow:0 8px 18px color-mix(in srgb,var(--c) 40%,transparent)!important}
+}
 </style>
 
 </head><body><div id="splash" aria-hidden="true" dir="ltr">
@@ -1041,7 +1062,7 @@ const STEPS=[["w","اتفرجت"],["s","لخّصت"],["p","حليت السكشن
 const TERM_START="2026-10-03";
 const GIST_FILE="faris-schedule-data.json";
 const LECN=20;
-const APP_VER="9.46";
+const APP_VER="10.1";
 let DIAG={found:"-",main:"-",err:"",at:0,counts:""};
 
 const I={
@@ -1357,6 +1378,7 @@ function renderView(){
   $("#hero").hidden=!["today","week"].includes(L.view);$("#alerts").hidden=L.view!=="today";document.body.dataset.view=L.view;
   $("#main").innerHTML=`<div class="view">${({today:vToday,week:vWeek,quiz:vQuiz,study:vStudy,courses:vCourses,settings:vSettings})[L.view]()}</div>`;
   bind(); renderFocus(); updateBadge();
+  {const tc=L.view==="courses"?selCourse:L.view==="study"?studyCourse:null, tb=$("#tabbar"), nv=$("#nav"); [tb,nv].forEach(x=>{if(x)x.style.cssText=tc&&C[tc]?vars(tc):""})}
   const sd=$(".dstrip .day[aria-selected=\"true\"]"), st=$(".dstrip"); if(sd&&st){const r=sd.getBoundingClientRect(),q=st.getBoundingClientRect();st.scrollLeft+=(r.left+r.width/2)-(q.left+q.width/2)}
 }
 const filtersHTML=()=>`<div class="chips" role="group" aria-label="فلترة">
