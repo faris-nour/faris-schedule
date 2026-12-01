@@ -492,6 +492,7 @@ ol.howto b{color:var(--ink)}
 .goal .gl i{display:block;height:100%;background:var(--c,#888);border-radius:99px}.goal .gl.s i{opacity:.6}.goal .gc small{color:var(--muted);font-variant-numeric:tabular-nums;min-width:34px;text-align:center}
 .goal .gch{color:var(--muted);font-size:11px}.goal .gch span:nth-child(2),.goal .gch span:nth-child(4){text-align:center}
 .goal .gfoot{color:var(--muted);font-size:12.5px}
+.dfree{display:flex;gap:8px;align-items:center;margin:2px 0 0;color:var(--muted);font-size:13.5px}.dfree svg{width:16px;height:16px;color:var(--ok)}
 .catch{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;padding:10px 12px;margin-bottom:12px;border-radius:12px;background:var(--surface-2)}.catch b{font-size:14px}.catch span{font-size:13px;color:var(--muted)}.catch.ok{color:var(--ok);background:var(--ok-bg);font-weight:600;align-items:center;gap:8px}.catch svg{width:16px;height:16px}.missed{margin-top:12px;border:1px dashed var(--warn,#d97706);border-radius:14px;padding:10px 12px;background:var(--warn-bg,transparent)}.missed summary{cursor:pointer;font-weight:600;display:flex;gap:8px;align-items:center;color:var(--warn,#b45309)}.missed summary svg{width:16px;height:16px}.missed p{font-size:13px;margin:8px 0}.missed .ptask{background:var(--surface,#fff)}.prec:active{transform:scale(.92)}.ptm.pnow{background:var(--ok);color:#fff}
 .pdone{display:flex;align-items:center;gap:8px;margin:12px 0 0;color:var(--ok);font-weight:600}
 .ptask .pc svg.i{width:16px;height:16px;display:block}
@@ -982,7 +983,8 @@ const MONTHS=["يناير","فبراير","مارس","أبريل","مايو","ي
 const STEPS=[["w","اتفرجت"],["s","لخّصت"],["p","حليت السكشن"]];
 const TERM_START="2026-10-03";
 const GIST_FILE="faris-schedule-data.json";
-const APP_VER="9.45";
+const LECN=20;
+const APP_VER="9.46";
 let DIAG={found:"-",main:"-",err:"",at:0,counts:""};
 
 const I={
@@ -1181,7 +1183,7 @@ function heroItems(){
 }
 function renderHero(){
   const n=new Date(), i=idxOf(n.getDay());
-  {const tm=dayMin(n),g=L.goal||180;$("#stToday").textContent=hm(tm);$("#stGoal").textContent=tm>=g?"خلصت هدف النهارده 🎉":`فاضل ${hm(g-tm)} على الهدف`;$("#stTile").classList.toggle("done",tm>=g)}
+  {const ds=ymd(n),tk=planFor(ds),dn=tk.filter((x,k)=>{const r=D.pl[pk(ds,k)];return r&&!r.del}).length;$("#stToday").textContent=tk.length?`${dn} من ${tk.length}`:"—";$("#stGoal").textContent=!tk.length?"مفيش مذاكرة النهارده":dn>=tk.length?"خلصت مذاكرة النهارده 🎉":`فاضل ${tk.length-dn} · ${hm(dayMin(n))} مذاكرة`;$("#stTile").classList.toggle("done",tk.length>0&&dn>=tk.length)}
   $("#todayM").textContent=n.toLocaleDateString("ar-EG",{weekday:"long",day:"numeric",month:"long"});
   const todays=i<0?[]:E.filter(e=>e.d===i&&(e.t==="sc"||vis(e))), m0=n.getHours()*60+n.getMinutes();
   $("#todayCount").textContent=todays.length;
@@ -1402,12 +1404,11 @@ function vToday(){
     tl+=slotHTML(e,ds,k,{liveNow:isT&&m>=e.s*60&&m<(e.s+1)*60,past:dd<0||(isT&&m>=(e.s+1)*60),started:dd<0||(isT&&m>=e.s*60),q:qs.find(x=>x.c===e.c)});
     prev=e.s+1;
   });
-  return `<section class="panel"><div class="head"><div><h3>${dd===0?"النهارده · ":""}${DAY7[selDay]} ${dShort(date)}</h3><p>الأسبوع ${weekNo(date)} من الترم${list.length?` · ${list.length} مواعيد`:""}</p></div>
+  return `${planHTML(ds)}<section class="panel"><div class="head"><div><h3>${dd===0?"الكلية النهارده · ":"الكلية · "}${DAY7[selDay]} ${dShort(date)}</h3><p>الأسبوع ${weekNo(date)} من الترم${list.length?` · ${list.length} مواعيد`:""}</p></div>
     <div class="wknav"><button data-wk="-1">‹ اللي فات</button>${wkOff?`<button data-wk="0">الأسبوع ده</button>`:""}<button data-wk="1">اللي جاي ›</button></div></div>
    <div class="dstrip" role="tablist">${days}</div>
-   <div style="margin-bottom:14px">${filtersHTML()}</div>
-   ${list.length?`<div class="slots">${tl}</div>`:`<div class="empty"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01"/></svg><h4>${selDay===6?"الجمعة إجازة من الكلية":"يوم فاضي"}</h4>${selDay===6?"مفيش محاضرات، بس شوف خطة المذاكرة تحت.":"مفيش مواعيد في اليوم ده مع الفلاتر الحالية."}</div>`}
-   ${(()=>{const sh=dd===0?qs.filter(q=>q.done):qs;return sh.length?`<div class="list" style="margin-top:14px">${sh.map((q,i)=>qItem(q,i)).join("")}</div>`:""})()}</section>${planHTML(ds)}`;
+   ${list.length?`<div style="margin-bottom:14px">${filtersHTML()}</div><div class="slots">${tl}</div>`:`<p class="dfree">${ico("check")}${selDay===6?"الجمعة إجازة من الكلية":"مفيش محاضرات ولا سكاشن في اليوم ده"}</p>`}
+   ${(()=>{const sh=dd===0?qs.filter(q=>q.done):qs;return sh.length?`<div class="list" style="margin-top:14px">${sh.map((q,i)=>qItem(q,i)).join("")}</div>`:""})()}</section>`;
 }
 function vWeek(){
   const n=new Date(), fri=n.getDay()===5, wd=weekDates(wkOff+(fri?1:0)), hours=[8,9,10,11,12,13,14,15,16,17]; // Friday: the week is over, show the coming one
@@ -1446,7 +1447,7 @@ function vQuiz(){
    </div></div>`;
 }
 const stOn=(c,l,s)=>{const r=D.st[`${c}|${l}|${s}`];return !!(r&&!r.del&&r.v)};
-function studyPct(c){let t=0,d=0;for(let l=1;l<=L.lec;l++)for(const [s] of STEPS){t++;if(stOn(c,l,s))d++}return t?Math.round(d/t*100):0}
+function studyPct(c){let t=0,d=0;for(let l=1;l<=LECN;l++)for(const [s] of STEPS){t++;if(stOn(c,l,s))d++}return t?Math.round(d/t*100):0}
 function pomoMinutes(c,days=7){const from=Date.now()-days*864e5;return live(D.pm).filter(p=>(!c||p.c===c)&&p.at>=from).reduce((a,p)=>a+(+p.min||0),0)}
 const hm=m=>m>=60?`${Math.floor(m/60)}س${m%60?" "+m%60+"د":""}`:`${m}د`;
 const PR=95, PC=2*Math.PI*PR;
@@ -1594,9 +1595,9 @@ function vStudy(){
      <div class="pmlist">${live(D.pm).filter(x=>x.at>=Date.now()-7*864e5).sort((a,b)=>b.at-a.at).map(x=>`<div class="pmrow" style="${vars(x.c)}"><i class="dot" style="background:var(--c)"></i><bdi class="en">${C[x.c]?C[x.c].ab:""}</bdi><span class="num">${hm(+x.min||0)}</span><span class="muted">${new Date(x.at).toLocaleDateString("ar-EG",{weekday:"short",day:"numeric",month:"short"})}</span>${delBtn("pm",x.id)}</div>`).join("")||`<p class="muted">مفيش جلسات متسجلة</p>`}</div>
     </details></section>`;
   /* lectures */
-  let nextL=0; for(let l=1;l<=L.lec;l++){if(!STEPS.every(([s])=>stOn(c,l,s))){nextL=l;break}}
+  let nextL=0; for(let l=1;l<=LECN;l++){if(!STEPS.every(([s])=>stOn(c,l,s))){nextL=l;break}}
   const relN=(()=>{let n=0;const t=new Date();for(let k=1;k<=40;k++){const r=relDate(c,"محاضرة "+k);if(r&&r<=t)n=k;else break}return n})();
-  const rows=Array.from({length:Math.max(L.lec,relN)},(_,i)=>i+1).map(l=>{const n=STEPS.filter(([s])=>stOn(c,l,s)).length,all=n===STEPS.length,nt=NOTES[c+"|"+l];
+  const rows=Array.from({length:Math.max(LECN,relN)},(_,i)=>i+1).map(l=>{const n=STEPS.filter(([s])=>stOn(c,l,s)).length,all=n===STEPS.length,nt=NOTES[c+"|"+l];
     return `<div class="lrow${all?" full":""}${l===nextL?" next":""}"><div class="ln"><b>محاضرة ${l}</b>${l===nextL?`<span class="nx">اللي عليك</span>`:""}${all?`<span class="ok">${ico("check")}</span>`:""}<span class="lpdf">${pdfA(c,"محاضرة "+l)}</span></div>
      <div class="lsteps">${STEPS.map(([s,t])=>`<label class="stp${stOn(c,l,s)?" on":""}"><input type="checkbox" data-st="${c}|${l}|${s}" ${stOn(c,l,s)?"checked":""}>${t}</label>`).join("")}</div>
      ${nt?`<a class="iconbtn sm" href="${nt}" target="_blank" rel="noopener" title="صفحة المحاضرة في Notion" aria-label="صفحة المحاضرة في Notion">${ico("link")}</a>`:`<span class="lsp"></span>`}</div>`}).join("");
@@ -1662,12 +1663,11 @@ function vSettings(){
    <div class="setrow"><div class="t"><b>يفتح مع الويندوز</b><div>أول ما تفتح اللاب يظهر الويدجت لوحده، وكده ملخص الصبح يوصلك من غير ما تفتح البرنامج</div></div>${sw("wgAuto",L.wgAuto,"يفتح مع الويندوز")}</div>
   </section>`:""}
   </section>
-  <section class="panel"><div class="head"><div><h3>${ico("timer")}المذاكرة</h3><p>إعدادات المؤقت والهدف اليومي</p></div></div>
+  <section class="panel"><div class="head"><div><h3>${ico("timer")}المذاكرة</h3><p>إعدادات المؤقت ووقت بداية المذاكرة</p></div></div>
    <div class="setrow"><div class="t"><b>بداية المذاكرة</b><div>الخطة بتتقسّم بالساعة من الوقت ده، وبتتخطى مواعيد الكلية</div></div><div class="seg">${[8,9,10,11,12,14].map(h=>`<button data-sstart="${h}" aria-pressed="${(L.sStart||10)===h}">${h12(h)} ${ap(h)}</button>`).join("")}</div></div>
    <div class="setrow"><div class="t"><b>مدة الجلسة الافتراضية</b></div><div class="seg">${[30,60,90,120].map(m=>`<button data-sdur="${m}" aria-pressed="${(L.dur||60)===m}">${durTxt(m)}</button>`).join("")}</div></div>
-   <div class="setrow"><div class="t"><b>الهدف اليومي</b><div>الوقت اللي عايز تذاكره كل يوم</div></div><div class="seg">${[60,120,180,240,300].map(m=>`<button data-sgoal="${m}" aria-pressed="${(L.goal||180)===m}">${hm(m)}</button>`).join("")}</div></div>
+   
    <div class="setrow"><div class="t"><b>صوت نهاية الجلسة</b></div>${sw("sSound",L.sound!==false,"صوت نهاية الجلسة")}</div>
-   <div class="setrow"><div class="t"><b>عدد المحاضرات في كل مادة</b></div><div class="seg">${[10,12,14].map(x=>`<button data-lecn="${x}" aria-pressed="${L.lec===x}">${x}</button>`).join("")}</div></div>
   </section>
   <section class="panel"><div class="head"><div><h3>${ico("palette")}المظهر</h3></div></div>
    <div class="themes">${[["system","حسب الجهاز","sys"],["light","فاتح","sun"],["dark","غامق","moon"]].map(([v,l,i])=>`<button class="thm thm-${v}" data-th="${v}" aria-pressed="${L.theme===v}"><span class="pv"><i></i><i></i><i></i></span>${ico(i)}${l}</button>`).join("")}</div>
@@ -1764,7 +1764,7 @@ function bind(){
   $$("[data-sdur]").forEach(x=>x.onclick=()=>{L.dur=+x.dataset.sdur;pomoDur=L.dur;saveL();renderView()});
   $$("[data-sstart]").forEach(x=>x.onclick=()=>{L.sStart=+x.dataset.sstart;saveL();renderView()});
   $$("[data-sgoal]").forEach(x=>x.onclick=()=>{L.goal=+x.dataset.sgoal;saveL();renderView()});
-  $$("[data-lecn]").forEach(x=>x.onclick=()=>{L.lec=+x.dataset.lecn;saveL();renderView()});
+  $$("[data-lecn]").forEach(x=>x.onclick=()=>{LECN=+x.dataset.lecn;saveL();renderView()});
   on("sSound","onclick",()=>{L.sound=L.sound===false;saveL();renderView();if(L.sound)chime(true)});
   on("bkFile","onclick",()=>{download(`faris-schedule-backup-${ymd(new Date())}.json`,JSON.stringify(D),"application/json");toast("اتنزّلت النسخة ✓")});
   on("pfBulk","onchange",e=>pdfBulk([...e.target.files]));
