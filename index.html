@@ -479,7 +479,20 @@ ol.howto b{color:var(--ink)}
 .qfil{margin-bottom:6px}
 .cbtn{background:var(--c);color:#fff}:root[data-theme="dark"] .cbtn{color:#0A0E18}
 .ptm{font-size:12px;font-weight:600;color:var(--muted);background:var(--surface-2);border-radius:8px;padding:2px 8px;white-space:nowrap;flex:none;font-variant-numeric:tabular-nums}
-.prec{flex:none;width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:var(--c-bg,var(--surface-2));color:var(--c,var(--ink));text-decoration:none}.catch{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;padding:10px 12px;margin-bottom:12px;border-radius:12px;background:var(--surface-2)}.catch b{font-size:14px}.catch span{font-size:13px;color:var(--muted)}.catch.ok{color:var(--ok);background:var(--ok-bg);font-weight:600;align-items:center;gap:8px}.catch svg{width:16px;height:16px}.missed{margin-top:12px;border:1px dashed var(--warn,#d97706);border-radius:14px;padding:10px 12px;background:var(--warn-bg,transparent)}.missed summary{cursor:pointer;font-weight:600;display:flex;gap:8px;align-items:center;color:var(--warn,#b45309)}.missed summary svg{width:16px;height:16px}.missed p{font-size:13px;margin:8px 0}.missed .ptask{background:var(--surface,#fff)}.prec:active{transform:scale(.92)}.ptm.pnow{background:var(--ok);color:#fff}
+.prec{flex:none;width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:var(--c-bg,var(--surface-2));color:var(--c,var(--ink));text-decoration:none}.goal{padding:12px 14px;margin-bottom:12px;border-radius:14px;background:var(--surface-2);display:grid;gap:8px}
+.goal .gh{display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline}.goal .gh b{font-size:14.5px}.goal .gh span{font-size:12.5px;color:var(--muted)}
+.goal .gnum{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}.goal .gnum>b{font-size:26px;line-height:1;font-variant-numeric:tabular-nums}.goal .gnum small{color:var(--muted)}
+.goal .gok,.goal .gbad{margin-inline-start:auto;font-size:12.5px;font-weight:600;padding:3px 9px;border-radius:99px;display:inline-flex;gap:4px;align-items:center}
+.goal .gok{color:var(--ok);background:var(--ok-bg)}.goal .gok svg{width:14px;height:14px}.goal .gbad{color:#C9502B;background:rgba(232,116,42,.14)}
+.goal .gbar{position:relative;height:8px;border-radius:99px;background:color-mix(in srgb,var(--muted) 18%,transparent);overflow:hidden}
+.goal .gbar i{position:absolute;inset:0 0 0 auto;background:linear-gradient(270deg,#E8742A,#2C5AA0);border-radius:99px;z-index:1}
+.goal .gbar u{position:absolute;top:0;bottom:0;right:0;border-left:2px solid var(--ink);opacity:.45;z-index:2}
+.goal .gcs{display:grid;gap:5px}.goal .gc{display:grid;grid-template-columns:auto 1fr auto 1fr auto;gap:6px;align-items:center;font-size:12px}
+.goal .gc .pcn{min-width:58px}.goal .gl{height:6px;border-radius:99px;background:color-mix(in srgb,var(--c,#888) 18%,transparent);overflow:hidden}
+.goal .gl i{display:block;height:100%;background:var(--c,#888);border-radius:99px}.goal .gl.s i{opacity:.6}.goal .gc small{color:var(--muted);font-variant-numeric:tabular-nums;min-width:34px;text-align:center}
+.goal .gch{color:var(--muted);font-size:11px}.goal .gch span:nth-child(2),.goal .gch span:nth-child(4){text-align:center}
+.goal .gfoot{color:var(--muted);font-size:12.5px}
+.catch{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;padding:10px 12px;margin-bottom:12px;border-radius:12px;background:var(--surface-2)}.catch b{font-size:14px}.catch span{font-size:13px;color:var(--muted)}.catch.ok{color:var(--ok);background:var(--ok-bg);font-weight:600;align-items:center;gap:8px}.catch svg{width:16px;height:16px}.missed{margin-top:12px;border:1px dashed var(--warn,#d97706);border-radius:14px;padding:10px 12px;background:var(--warn-bg,transparent)}.missed summary{cursor:pointer;font-weight:600;display:flex;gap:8px;align-items:center;color:var(--warn,#b45309)}.missed summary svg{width:16px;height:16px}.missed p{font-size:13px;margin:8px 0}.missed .ptask{background:var(--surface,#fff)}.prec:active{transform:scale(.92)}.ptm.pnow{background:var(--ok);color:#fff}
 .pdone{display:flex;align-items:center;gap:8px;margin:12px 0 0;color:var(--ok);font-weight:600}
 .ptask .pc svg.i{width:16px;height:16px;display:block}
 .cico svg.i{width:28px;height:28px}
@@ -951,7 +964,9 @@ function releaseMin(ds,c,t){
 }
 function slotsFor(ds){
   const tasks=planFor(ds), busy=busyFor(ds); let cur=Math.max((L.sStart||10)*60,homeFrom(ds)); const out=[];
+  const now=new Date(), isToday=ds===ymd(now), nowM=Math.ceil((now.getHours()*60+now.getMinutes())/5)*5; // today: what is still open moves to "from now"
   tasks.forEach(([c,t])=>{const dur=taskMin(t);let st=Math.max(cur,releaseMin(ds,c,t)),moved=true;
+    if(isToday&&st<nowM){const r=(D.pl||{})[`${ds}|${c}|${t}`];if(!(r&&!r.del))st=nowM}
     while(moved){moved=false;for(const [a,z] of busy){if(st<z&&st+dur>a){st=z;moved=true}}}
     out.push([st,st+dur]);cur=st+dur+15});
   return out;
@@ -967,7 +982,7 @@ const MONTHS=["يناير","فبراير","مارس","أبريل","مايو","ي
 const STEPS=[["w","اتفرجت"],["s","لخّصت"],["p","حليت السكشن"]];
 const TERM_START="2026-10-03";
 const GIST_FILE="faris-schedule-data.json";
-const APP_VER="9.44";
+const APP_VER="9.45";
 let DIAG={found:"-",main:"-",err:"",at:0,counts:""};
 
 const I={
@@ -1333,7 +1348,18 @@ function catchUp(){const t=new Date(),ts=ymd(t);let n=0,last=null;
   for(let k=0;k<70;k++){const d=new Date(t);d.setDate(t.getDate()+k);const ds=ymd(d);
     planFor(ds).forEach(([c,tt],i)=>{const r=D.pl[pk(ds,i)];if(r&&!r.del)return;const rd=relDate(c,tt);if(!rd)return;const lag=dayDiff(d,rd),lim=/سكشن/.test(tt)?(c==="COM"||c==="GR"?1:0):1;if(lag>lim){n++;last=d}})}
   return {n:n+missedTasks().length,last}}
-function catchHTML(){const {n,last}=catchUp();if(!n)return `<div class="catch ok">${ico("check")}إنت ماشي أول بأول 👏</div>`;
+const GOAL={from:"2026-12-01",to:"2026-12-31",L:20,S:10,label:"هدف ديسمبر"};
+function goalDone(){const s={};Object.entries(D.pl||{}).forEach(([k,v])=>{if(!v||v.del)return;const [d,c,...r]=k.split("|");if(d<DONE_FROM)return;const m=r.join("|").match(/(محاضرة|سكشن) (\d+)/);if(!m)return;const n=+m[2],isS=m[1]==="سكشن";if(n>(isS?GOAL.S:GOAL.L))return;(s[c]=s[c]||{L:new Set(),S:new Set()})[isS?"S":"L"].add(n)});return s}
+function goalHTML(){const ts=ymd(new Date());if(ts<GOAL.from||ts>GOAL.to)return "";
+  const s=goalDone(),cs=Object.keys(C),tot=cs.length*(GOAL.L+GOAL.S);let done=0;cs.forEach(c=>{const x=s[c];if(x)done+=x.L.size+x.S.size});
+  let exp=0;const seen=new Set();for(const [ds,l] of Object.entries(PLAN)){if(ds<GOAL.from||ds>=ts)continue;l.forEach(([c,t])=>{const m=t.match(/(محاضرة|سكشن) (\d+)/);if(!m)return;const k=c+m[1]+m[2];if(+m[2]<=(m[1]==="سكشن"?GOAL.S:GOAL.L)&&!seen.has(k)){seen.add(k);exp++}})}
+  const diff=done-exp,left=tot-done,days=Math.max(1,dayDiff(parseD(GOAL.to),parseD(ts))+1);
+  const st=diff>=0?`<span class="gok">${ico("check")}${diff>0?`سابق الجدول بـ ${diff}`:"ماشي على الجدول بالظبط"}</span>`:`<span class="gbad">متأخر ${-diff} عن الجدول</span>`;
+  return `<div class="goal"><div class="gh"><b>🎯 ${GOAL.label}</b><span>${GOAL.L} محاضرة + ${GOAL.S} سكاشن في كل مادة</span></div>
+  <div class="gnum"><b>${done}</b><small>من ${tot}</small>${st}</div><div class="gbar"><i style="width:${Math.round(done/tot*100)}%"></i><u style="width:${Math.round(exp/tot*100)}%"></u></div>
+  <div class="gcs"><div class="gc gch"><span></span><span>محاضرات</span><span></span><span>سكاشن</span><span></span></div>${cs.map(c=>{const x=s[c]||{L:new Set(),S:new Set()};return `<div class="gc" style="${vars(c)}"><span class="pcn">${ico(c)}<bdi>${C[c].ab}</bdi></span><span class="gl"><i style="width:${x.L.size/GOAL.L*100}%"></i></span><small>${x.L.size}/${GOAL.L}</small><span class="gl s"><i style="width:${x.S.size/GOAL.S*100}%"></i></span><small>${x.S.size}/${GOAL.S}</small></div>`}).join("")}</div>
+  <small class="gfoot">فاضلك ${left} في ${days} يوم ${left?`· يعني حوالي ${(left/days).toFixed(1)} في اليوم`:"· خلّصت الهدف 🎉"}</small></div>`}
+function catchHTML(){const g=goalHTML();if(g)return g;const {n,last}=catchUp();if(!n)return `<div class="catch ok">${ico("check")}إنت ماشي أول بأول 👏</div>`;
   return `<div class="catch"><b>قدامك ${n} ${n<=10?"حاجات":"حاجة"} عشان تلحق المنهج</b><span>${last?`هتلحق يوم ${last.toLocaleDateString("ar-EG",{weekday:"long"})} ${dShort(last)} لو مشيت على الجدول`:"علّم على اللي ذاكرته من الأيام اللي فاتت"}</span></div>`}
 function missedTasks(){const out=[],t=new Date();for(let k=7;k>=1;k--){const d=new Date(t);d.setDate(t.getDate()-k);const ds=ymd(d);if(ds<MISSED_FROM)continue;planFor(ds).forEach(([c,tt],i)=>{const r=D.pl[pk(ds,i)];if(!(r&&!r.del))out.push({ds,i,c,t:tt})})}return out}
 let rdPrev=null;
