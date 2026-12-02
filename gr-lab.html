@@ -12,6 +12,7 @@ body{margin:0;font:15px/1.75 'Plex',system-ui,sans-serif;background:var(--bg);co
 .wrap{max-width:900px;margin:0 auto;padding:16px 14px 80px}
 header{display:flex;align-items:center;gap:10px;justify-content:space-between;margin-bottom:6px}
 header h1{font-size:20px;margin:0}h2.part{font-size:19px;margin:22px 4px 4px}a.nl{color:var(--c);font-weight:600;text-decoration:none}
+.dl{display:block;text-align:center;padding:12px;border-radius:14px;background:var(--c);color:#fff!important;font-weight:600;text-decoration:none;margin:8px 0 4px}
 header a{color:var(--c);text-decoration:none;font-weight:600;font-size:14px}
 .sub{color:var(--muted);font-size:13px;margin:0 0 12px}
 nav{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
@@ -38,6 +39,8 @@ kbd{font-family:Consolas,monospace;font-size:12.5px;border:1px solid var(--line)
 </style></head><body><div class="wrap">
 <header><h1>🖥️ Graphics Lab — الأوامر والأكواد</h1><a href="./">↩ البرنامج</a></header>
 <p class="sub">كل اللي ممكن تحتاجه في السكشن العملي: تجهيز المشروع، قالب جاهز، الأوامر، أشكال، كيبورد وماوس وحركة، وخوارزميات الرسم. كل كود فيه زرار <b>نسخ</b>.</p>
+<a class="dl" href="GR-Lab-All-Codes.cpp" download>⬇️ نزّل كل الأكواد في ملف واحد (GR-Lab-All-Codes.cpp)</a>
+<p class="sub">الملف فيه 13 برنامج. غيّر الرقم في <code dir="ltr">#define PROGRAM 1</code> عشان تختار البرنامج، وبعدين <kbd>Ctrl</kbd> + <kbd>F5</kbd>.</p>
 <nav><a href="#s1">Section 1</a><a href="#s2">Section 2</a><a href="#s3">Section 3</a><a href="#setup">1 · التجهيز</a><a href="#tpl">2 · القالب</a><a href="#ref">3 · الأوامر</a><a href="#shapes">4 · أشكال</a><a href="#trans">5 · تحريك</a><a href="#input">6 · كيبورد وماوس</a><a href="#anim">7 · Animation</a><a href="#algo">8 · الخوارزميات</a><a href="#err">9 · الأخطاء</a><a href="#vs">10 · اختصارات VS</a></nav>
 
 <h2 class="part">📂 السكاشن بالترتيب</h2>
@@ -589,7 +592,7 @@ void CircleOutline(float cx, float cy, float r) {
 }
 
 // ellipse = circle with two radii
-void Ellipse(float cx, float cy, float rx, float ry) {
+void DrawEllipse(float cx, float cy, float rx, float ry) {
     glBegin(GL_TRIANGLE_FAN);
         glVertex2f(cx, cy);
         for (int i = 0; i &lt;= 40; i++) {
@@ -642,7 +645,7 @@ glBegin(GL_POLYGON);
     }
 glEnd();</code></pre></div>
 <h3>كتابة على الشاشة</h3><div class="code"><button class="cp" type="button">نسخ</button><pre dir="ltr"><code>// write text on the screen
-void DrawText(float x, float y, const char* s) {
+void PrintText(float x, float y, const char* s) {
     glRasterPos2f(x, y);                 // start position
     while (*s) {
         glutBitmapCharacter(GLUT_BITMAP_HELVETICA_18, *s);
@@ -652,7 +655,7 @@ void DrawText(float x, float y, const char* s) {
 
 // usage inside OnDisplay:
 glColor3f(0, 0, 0);
-DrawText(-90, 85, &quot;Score: 10&quot;);</code></pre></div>
+PrintText(-90, 85, &quot;Score: 10&quot;);</code></pre></div>
 </section>
 <section id="trans"><h2>5 · التحريك واللف والتكبير</h2>
 <div class="tw"><table><thead><tr><th>الأمر</th><th>مثال</th><th>ملاحظة</th></tr></thead><tbody><tr><td><code dir="ltr">glTranslatef</code></td><td><code dir="ltr">glTranslatef(40, 25, 0);</code></td><td>z = 0</td></tr><tr><td><code dir="ltr">glRotatef</code></td><td><code dir="ltr">glRotatef(30, 0, 0, 1);</code></td><td>بالدرجات، عكس عقارب الساعة</td></tr><tr><td><code dir="ltr">glScalef</code></td><td><code dir="ltr">glScalef(1.5, 0.5, 1);</code></td><td>z = 1 مش 0</td></tr><tr><td><code dir="ltr">glPushMatrix</code></td><td><code dir="ltr">glPushMatrix();</code></td><td>احفظ</td></tr><tr><td><code dir="ltr">glPopMatrix</code></td><td><code dir="ltr">glPopMatrix();</code></td><td>رجّع</td></tr></tbody></table></div>
