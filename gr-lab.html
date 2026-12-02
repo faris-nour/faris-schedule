@@ -1,0 +1,1018 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Graphics Lab · الأوامر والأكواد</title><meta name="theme-color" content="#7c6cf0">
+<style>
+@font-face{font-family:'Plex';src:url(fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2) format('woff2');font-weight:400}
+@font-face{font-family:'Plex';src:url(fonts/ibm-plex-sans-arabic-arabic-600-normal.woff2) format('woff2');font-weight:600}
+@font-face{font-family:'Plex';src:url(fonts/ibm-plex-sans-arabic-latin-400-normal.woff2) format('woff2');font-weight:400;unicode-range:U+0000-00FF}
+@font-face{font-family:'Plex';src:url(fonts/ibm-plex-sans-arabic-latin-600-normal.woff2) format('woff2');font-weight:600;unicode-range:U+0000-00FF}
+:root{--bg:#f4f2ff;--card:#ffffffd9;--ink:#26223d;--muted:#6f6a8a;--c:#7c6cf0;--c2:#ede9ff;--line:#e3defa;--code:#1e1b2e}
+@media (prefers-color-scheme:dark){:root{--bg:#141220;--card:#1d1a2ed9;--ink:#ece9ff;--muted:#a19cc0;--c:#a597ff;--c2:#2a2545;--line:#2f2a4a;--code:#0f0d18}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font:15px/1.75 'Plex',system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+.wrap{max-width:900px;margin:0 auto;padding:16px 14px 80px}
+header{display:flex;align-items:center;gap:10px;justify-content:space-between;margin-bottom:6px}
+header h1{font-size:20px;margin:0}h2.part{font-size:19px;margin:22px 4px 4px}a.nl{color:var(--c);font-weight:600;text-decoration:none}
+header a{color:var(--c);text-decoration:none;font-weight:600;font-size:14px}
+.sub{color:var(--muted);font-size:13px;margin:0 0 12px}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+nav a{flex:none;padding:6px 12px;border-radius:999px;background:var(--c2);color:var(--ink);text-decoration:none;font-size:13px;border:1px solid var(--line)}
+section{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px;margin:14px 0;backdrop-filter:blur(8px)}
+h2{font-size:18px;margin:0 0 8px;color:var(--c)}h3{font-size:15.5px;margin:16px 0 6px}
+p{margin:6px 0}ol,ul{padding-inline-start:22px;margin:6px 0}li{margin:3px 0}
+code{font-family:Consolas,'Cascadia Code',monospace;font-size:13px;background:var(--c2);padding:1px 5px;border-radius:6px;unicode-bidi:isolate}
+.code{position:relative;margin:10px 0;border-radius:14px;overflow:hidden;background:var(--code)}
+.code .ct{position:absolute;top:9px;left:12px;font-size:12px;color:#c9c2ff;direction:ltr;text-align:left;font-family:Consolas,monospace}
+.code pre{margin:0;padding:38px 14px 12px;overflow-x:auto;text-align:left}
+.code pre code{background:none;padding:0;color:#e8e6f5;font-size:13px;line-height:1.55;white-space:pre}
+.cp{position:absolute;top:6px;right:6px;border:0;border-radius:8px;padding:4px 10px;font:600 12px 'Plex',sans-serif;background:#ffffff1f;color:#fff;cursor:pointer}
+.cp.ok{background:#3fbf7f}
+.tw{overflow-x:auto;margin:8px 0}table{border-collapse:collapse;width:100%;font-size:13.5px}
+th,td{border:1px solid var(--line);padding:6px 8px;vertical-align:top}th{background:var(--c2);text-align:start}
+td.en{text-align:left;font-family:Consolas,monospace;font-size:13px;white-space:nowrap}
+.note ul{margin:4px 0 0}.note li{margin:2px 0}.note{border-inline-start:4px solid var(--c);background:var(--c2);padding:8px 12px;border-radius:10px;margin:10px 0;font-size:14px}
+.warn{border-inline-start-color:#e5534b}
+.en-line{direction:ltr;text-align:left;display:block}
+details{border:1px solid var(--line);border-radius:12px;padding:6px 12px;margin:8px 0;background:var(--c2)}
+summary{cursor:pointer;font-weight:600}
+kbd{font-family:Consolas,monospace;font-size:12.5px;border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;padding:0 6px;background:var(--card)}
+</style></head><body><div class="wrap">
+<header><h1>🖥️ Graphics Lab — الأوامر والأكواد</h1><a href="./">↩ البرنامج</a></header>
+<p class="sub">كل اللي ممكن تحتاجه في السكشن العملي: تجهيز المشروع، قالب جاهز، الأوامر، أشكال، كيبورد وماوس وحركة، وخوارزميات الرسم. كل كود فيه زرار <b>نسخ</b>.</p>
+<nav><a href="#s1">Section 1</a><a href="#s2">Section 2</a><a href="#s3">Section 3</a><a href="#setup">1 · التجهيز</a><a href="#tpl">2 · القالب</a><a href="#ref">3 · الأوامر</a><a href="#shapes">4 · أشكال</a><a href="#trans">5 · تحريك</a><a href="#input">6 · كيبورد وماوس</a><a href="#anim">7 · Animation</a><a href="#algo">8 · الخوارزميات</a><a href="#err">9 · الأخطاء</a><a href="#vs">10 · اختصارات VS</a></nav>
+
+<h2 class="part">📂 السكاشن بالترتيب</h2>
+<section id="s1"><h2>Section 1 · أساسيات C++ + تجهيز GLUT</h2><p><a class="nl" href="https://app.notion.com/p/3f3b7e72261e81d7b115f8ab4d8ca8b3" target="_blank" rel="noopener">📘 الشرح الكامل في Notion</a></p>
+<div class="note">📌 أهم النقط<ul><li>ترتيب البرنامج:<span class="en-line"><code dir="ltr">#include &lt;iostream&gt;</code> → <code dir="ltr">using namespace std;</code> → <code dir="ltr">int main()</code> → <code dir="ltr">return 0;</code></span></li><li>إدخال: <code dir="ltr">cin &gt;&gt;</code></li><li>إخراج: <code dir="ltr">cout &lt;&lt;</code></li><li>الدالة اللي تحت main محتاجة prototype فوقها</li><li>int ÷ int بيطلع int، استخدم <code dir="ltr">(float)</code></li></ul></div>
+<h3>شكل البرنامج</h3><div class="code"><button class="cp" type="button">نسخ</button><pre dir="ltr"><code>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    cout &lt;&lt; &quot;Hello World&quot;;
+    return 0;
+}</code></pre></div>
+<h3>Data Types</h3><div class="code"><button class="cp" type="button">نسخ</button><pre dir="ltr"><code>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int x = 10;
+    double y = 5.5;
+    char ch = &#x27;A&#x27;;
+    bool flag = true;
+    cout &lt;&lt; x &lt;&lt; &quot; &quot; &lt;&lt; y &lt;&lt; &quot; &quot; &lt;&lt; ch &lt;&lt; &quot; &quot; &lt;&lt; flag;   // 10 5.5 A 1
+    return 0;
+}</code></pre></div>
+<h3>if / switch / loops</h3><div class="code"><button class="cp" type="button">نسخ</button><pre dir="ltr"><code>if (num % 2 == 0) cout &lt;&lt; &quot;Even&quot;;
+else              cout &lt;&lt; &quot;Odd&quot;;
+
+switch (num) {
+    case 0: cout &lt;&lt; &quot;Zero&quot;; break;
+    case 1: cout &lt;&lt; &quot;One&quot;;  break;
+    default: cout &lt;&lt; &quot;Other&quot;;
+}
+
+for (int i = 0; i &lt; 10; i++) cout &lt;&lt; &quot;Hello&quot;;
+
+int a = 10;
+while (a != 0) { cout &lt;&lt; a; a--; }
+
+int i = 10;
+do { cout &lt;&lt; i; i--; } while (i != 0);</code></pre></div>
+<h3>Math</h3><div class="code"><button class="cp" type="button">نسخ</button><pre dir="ltr"><code>#include &lt;cmath&gt;
+pow(2, 3);    // 8
+ceil(1.3);    // 2
+floor(1.3);   // 1
+abs(-5);      // 5
+sin(x); cos(x); tan(x);</code></pre></div>
+<details><summary>Even or Odd</summary><div class="code"><button class="cp" type="button">نسخ</button><pre dir="ltr"><code>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int num;
+    cout &lt;&lt; &quot;Enter a number: &quot;;
+    cin &gt;&gt; num;
+    if (num % 2 == 0)
+        cout &lt;&lt; num &lt;&lt; &quot; is Even&quot;;
+    else
+        cout &lt;&lt; num &lt;&lt; &quot; is Odd&quot;;
+    return 0;
+}</code></pre></div></details>
+<details><summary>Positive / Negative / Zero</summary><div class="code"><button class="cp" type="button">نسخ</button><pre dir="ltr"><code>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int num;
+    cout &lt;&lt; &quot;Enter a number: &quot;;
+    cin &gt;&gt; num;
+    if (num &gt; 0)
+        cout &lt;&lt; num &lt;&lt; &quot; is Positive&quot;;
+    else if (num &lt; 0)
+        cout &lt;&lt; num &lt;&lt; &quot; is Negative&quot;;
+    else
+        cout &lt;&lt; &quot;The number is Zero&quot;;
+    return 0;
+}</code></pre></div></details>
+<details><summary>Calculator using Functions</summary><div class="code"><button class="cp" type="button">نسخ</button><pre dir="ltr"><code>#include &lt;iostream&gt;
+using namespace std;
+
+// prototypes (without them the slide code gives an error)
+int add(int a, int b);
+int subtract(int a, int b);
+int multiply(int a, int b);
+float divide(int a, int b);
+
+int main() {
+    int x, y;
+    cin &gt;&gt; x &gt;&gt; y;
+    cout &lt;&lt; &quot;Add: &quot; &lt;&lt; add(x, y) &lt;&lt; endl;
+    cout &lt;&lt; &quot;Sub: &quot; &lt;&lt; subtract(x, y) &lt;&lt; endl;
+    cout &lt;&lt; &quot;Mul: &quot; &lt;&lt; multiply(x, y) &lt;&lt; endl;
+    cout &lt;&lt; &quot;Div: &quot; &lt;&lt; divide(x, y) &lt;&lt; endl;
+    return 0;
+}
+
+int add(int a, int b)      { return a + b; }
+int subtract(int a, int b) { return a - b; }
+int multiply(int a, int b) { return a * b; }
+float divide(int a, int b) {
+    if (b == 0) {
+        cout &lt;&lt; &quot;Error! Division by zero.&quot;;
+        return 0;
+    }
+    return (float)a / b;
+}</code></pre></div></details>
+<h3>ملفات GLUT التلاتة</h3><div class="tw"><table><thead><tr><th>الملف</th><th>نوعه</th><th>مكانه</th></tr></thead><tbody><tr><td><code dir="ltr">glut.h</code></td><td>Header</td><td>فولدر include (جوه gl)</td></tr><tr><td><code dir="ltr">glut32.lib</code></td><td>Library</td><td>فولدر lib</td></tr><tr><td><code dir="ltr">glut32.dll</code></td><td>DLL</td><td>جنب الـ exe أو SysWOW64</td></tr></tbody></table></div>
+<details><summary>أول برنامج OpenGL: المثلث (من غير gluOrtho2D، الشبكة من -1 لـ 1)</summary><div class="code"><button class="cp" type="button">نسخ</button><pre dir="ltr"><code>#include &lt;windows.h&gt;
+#include &lt;gl/gl.h&gt;
+#include &lt;gl/glut.h&gt;
+
+void OnDisplay() {
+    glClear(GL_COLOR_BUFFER_BIT);
+    glBegin(GL_TRIANGLES);
+        glColor3f(1, 0, 0); glVertex2f(-0.5f, -0.5f);
+        glColor3f(0, 1, 0); glVertex2f( 0.5f, -0.5f);
+        glColor3f(0, 0, 1); glVertex2f( 0.0f,  0.5f);
+    glEnd();
+    glFlush();
+}
+
+int main(int argc, char* argv[]) {
+    glutInit(&amp;argc, argv);
+    glutInitDisplayMode(GLUT_SINGLE | GLUT_RGBA);
+    glutInitWindowSize(500, 500);
+    glutCreateWindow(&quot;OpenGL Triangle&quot;);
+    glutDisplayFunc(OnDisplay);
+    glutMainLoop();
+    return 0;
+}</code></pre></div></details></section>
+<section id="s2"><h2>Section 2 · ربط OpenGL + الأشكال + البيت</h2><p><a class="nl" href="https://app.notion.com/p/3f9b7e72261e8130a9bffa16c5d3620d" target="_blank" rel="noopener">📘 الشرح الكامل في Notion</a></p>
+<div class="note">📌 أهم النقط<ul><li>الإعدادات: Include Directories و Library Directories و<span class="en-line"><code dir="ltr">opengl32.lib;glu32.lib;glut32.lib;</code></span></li><li>المشروع x86</li><li>ترتيب الـ headers:<span class="en-line"><code dir="ltr">windows.h</code> → <code dir="ltr">gl.h</code> → <code dir="ltr">glut.h</code></span></li><li>خطوات الرسم:<span class="en-line"><code dir="ltr">glBegin</code> → <code dir="ltr">glColor3f</code> → <code dir="ltr">glVertex</code> → <code dir="ltr">glEnd</code></span></li><li>اللي يترسم الأول بيبقى تحت</li></ul></div>
+<p>خطوات الإعدادات بالتفصيل في <a href="#setup">جزء التجهيز</a>.</p>
+<h3>البرنامج الكامل (المثلث الأحمر)</h3><div class="code"><div class="ct">main.cpp — Lab 2</div><button class="cp" type="button">نسخ</button><pre dir="ltr"><code>#include &lt;windows.h&gt;
+#include &lt;gl/gl.h&gt;
+#include &lt;gl/glut.h&gt;
+
+void OnDisplay();          // prototype
+
+void InitGraphics(int argc, char* argv[]) {
+    glutInit(&amp;argc, argv);
+    glutInitDisplayMode(GLUT_RGBA);
+    glutInitWindowPosition(100, 100);
+    glutInitWindowSize(800, 600);
+    glutCreateWindow(&quot;OpenGL Lab 2&quot;);
+    glutDisplayFunc(OnDisplay);
+    glutMainLoop();
+}
+
+void SetTransformations() {
+    glMatrixMode(GL_PROJECTION);
+    glLoadIdentity();
+    gluOrtho2D(-100, 100, -100, 100);
+}
+
+void OnDisplay() {
+    glClearColor(1, 1, 1, 1);
+    glClear(GL_COLOR_BUFFER_BIT);
+    SetTransformations();
+    glBegin(GL_TRIANGLES);
+        glColor3f(1.0, 0.0, 0.0);
+        glVertex3f(-50, -50, 0);
+        glVertex3f( 50, -50, 0);
+        glVertex3f(  0,  50, 0);
+    glEnd();
+    glFlush();
+}
+
+int main(int argc, char* argv[]) {
+    InitGraphics(argc, argv);
+    return 0;
+}</code></pre></div>
+<h3>Lab Task: البيت (كامل)</h3><div class="code"><div class="ct">main.cpp — House</div><button class="cp" type="button">نسخ</button><pre dir="ltr"><code>#include &lt;windows.h&gt;
+#include &lt;gl/gl.h&gt;
+#include &lt;gl/glut.h&gt;
+
+void OnDisplay();
+
+void InitGraphics(int argc, char* argv[]) {
+    glutInit(&amp;argc, argv);
+    glutInitDisplayMode(GLUT_RGBA);
+    glutInitWindowPosition(100, 100);
+    glutInitWindowSize(600, 600);          // square window = no stretching
+    glutCreateWindow(&quot;OpenGL Lab - House&quot;);
+    glutDisplayFunc(OnDisplay);
+    glutMainLoop();
+}
+
+void SetTransformations() {
+    glMatrixMode(GL_PROJECTION);
+    glLoadIdentity();
+    gluOrtho2D(-100, 100, -100, 100);
+}
+
+// filled rectangle: (x1,y1) bottom-left, (x2,y2) top-right
+void Rect(float x1, float y1, float x2, float y2) {
+    glBegin(GL_QUADS);
+        glVertex3f(x1, y1, 0);
+        glVertex3f(x2, y1, 0);
+        glVertex3f(x2, y2, 0);
+        glVertex3f(x1, y2, 0);
+    glEnd();
+}
+
+// border only
+void RectOutline(float x1, float y1, float x2, float y2) {
+    glBegin(GL_LINE_LOOP);
+        glVertex3f(x1, y1, 0);
+        glVertex3f(x2, y1, 0);
+        glVertex3f(x2, y2, 0);
+        glVertex3f(x1, y2, 0);
+    glEnd();
+}
+
+void OnDisplay() {
+    glClearColor(1, 1, 1, 1);
+    glClear(GL_COLOR_BUFFER_BIT);
+    SetTransformations();
+
+    // 1. body (orange)
+    glColor3f(1.0f, 0.55f, 0.15f);
+    Rect(-50, -70, 50, 20);
+
+    // 2. roof (red)
+    glColor3f(0.9f, 0.2f, 0.2f);
+    glBegin(GL_TRIANGLES);
+        glVertex3f(-60, 20, 0);
+        glVertex3f( 60, 20, 0);
+        glVertex3f(  0, 65, 0);
+    glEnd();
+
+    // 3. windows + door (yellow)
+    glColor3f(1.0f, 0.82f, 0.1f);
+    Rect(-38, -15, -18, 5);    // left window
+    Rect( 18, -15,  38, 5);    // right window
+    Rect(-10, -70,  10, -30);  // door
+
+    // 4. black outlines
+    glColor3f(0, 0, 0);
+    glLineWidth(3);
+    RectOutline(-50, -70, 50, 20);
+    RectOutline(-38, -15, -18, 5);
+    RectOutline( 18, -15,  38, 5);
+    RectOutline(-10, -70,  10, -30);
+    glBegin(GL_LINE_LOOP);
+        glVertex3f(-60, 20, 0);
+        glVertex3f( 60, 20, 0);
+        glVertex3f(  0, 65, 0);
+    glEnd();
+
+    glFlush();
+}
+
+int main(int argc, char* argv[]) {
+    InitGraphics(argc, argv);
+    return 0;
+}</code></pre></div>
+</section>
+<section id="s3"><h2>Section 3 · Projection + Transformations + Keyboard</h2><p><a class="nl" href="https://app.notion.com/p/402b7e72261e8175862ae49bde5a7270" target="_blank" rel="noopener">📘 الشرح الكامل في Notion</a></p>
+<div class="note">📌 أهم النقط<ul><li>Double buffer:<span class="en-line"><code dir="ltr">GLUT_DOUBLE</code> + <code dir="ltr">glutSwapBuffers()</code></span></li><li>آخر سطر في SetTransformations:<span class="en-line"><code dir="ltr">glMatrixMode(GL_MODELVIEW);</code></span></li><li>أول سطر في OnDisplay:<span class="en-line"><code dir="ltr">glLoadIdentity();</code></span></li><li>Translate الأول وبعدين Rotate</li><li>المفاتيح: W A S D ± 0.5 · Q E ± 0.1 · Esc = 27</li><li>الأسهم بتتسجل في <code dir="ltr">glutSpecialFunc</code></li></ul></div>
+<h3>البرنامج الكامل (المربع بالكيبورد)</h3><div class="code"><div class="ct">main.cpp — Lab 3</div><button class="cp" type="button">نسخ</button><pre dir="ltr"><code>#include &lt;windows.h&gt;
+#include &lt;stdlib.h&gt;
+#include &lt;gl/gl.h&gt;
+#include &lt;gl/glut.h&gt;
+
+float fXPos = 0, fYPos = 0, fRot = 0;
+
+void InitGraphics(int argc, char *argv[]);
+void SetTransformations();
+void OnDisplay();
+void OnKeyPress(unsigned char key, int x, int y);
+void OnSpecialKeyPress(int key, int x, int y);
+
+int main(int argc, char* argv[]) {
+    InitGraphics(argc, argv);
+    return 0;
+}
+
+void InitGraphics(int argc, char *argv[]) {
+    glutInit(&amp;argc, argv);
+    glutInitDisplayMode(GLUT_DOUBLE | GLUT_RGBA);
+    glutInitWindowPosition(100, 100);
+    glutInitWindowSize(800, 600);
+    glutCreateWindow(&quot;OpenGL Lab 3&quot;);
+    glutDisplayFunc(OnDisplay);
+    glutIdleFunc(OnDisplay);
+    glutKeyboardFunc(OnKeyPress);
+    glutSpecialFunc(OnSpecialKeyPress);
+    SetTransformations();
+    glutMainLoop();
+}
+
+void SetTransformations() {
+    glMatrixMode(GL_PROJECTION);
+    glLoadIdentity();
+    gluOrtho2D(-100, 100, -100, 100);
+    glMatrixMode(GL_MODELVIEW);
+}
+
+void OnDisplay() {
+    glLoadIdentity();
+    glClearColor(1, 1, 1, 1);
+    glClear(GL_COLOR_BUFFER_BIT);
+    glTranslatef(fXPos, fYPos, 0);
+    glRotatef(fRot, 0, 0, 1);
+    glBegin(GL_QUADS);
+        glColor3f(1, 0, 0);
+        glVertex3f(-50, -50, 0);
+        glVertex3f(50, -50, 0);
+        glVertex3f(50, 50, 0);
+        glVertex3f(-50, 50, 0);
+    glEnd();
+    glutSwapBuffers();
+}
+
+void OnKeyPress(unsigned char key, int x, int y) {
+    if (key == 27) exit(0);
+    switch (key) {
+        case &#x27;a&#x27;: case &#x27;A&#x27;: fXPos -= 0.5; break;
+        case &#x27;d&#x27;: case &#x27;D&#x27;: fXPos += 0.5; break;
+        case &#x27;w&#x27;: case &#x27;W&#x27;: fYPos += 0.5; break;
+        case &#x27;s&#x27;: case &#x27;S&#x27;: fYPos -= 0.5; break;
+        case &#x27;e&#x27;: case &#x27;E&#x27;: fRot += 0.1; break;
+        case &#x27;q&#x27;: case &#x27;Q&#x27;: fRot -= 0.1; break;
+    }
+}
+
+void OnSpecialKeyPress(int key, int x, int y) {
+    switch (key) {
+        case GLUT_KEY_LEFT:  fXPos -= 0.5; break;
+        case GLUT_KEY_RIGHT: fXPos += 0.5; break;
+        case GLUT_KEY_UP:    fYPos += 0.5; break;
+        case GLUT_KEY_DOWN:  fYPos -= 0.5; break;
+    }
+}</code></pre></div>
+<details><summary>تمرين: كبّر بـ Z وصغّر بـ X</summary><div class="code"><button class="cp" type="button">نسخ</button><pre dir="ltr"><code>float fScale = 1;   // global
+
+// in OnKeyPress:
+case &#x27;z&#x27;: case &#x27;Z&#x27;: fScale += 0.1; break;
+case &#x27;x&#x27;: case &#x27;X&#x27;: if (fScale &gt; 0.2) fScale -= 0.1; break;
+
+// in OnDisplay, after glRotatef:
+glScalef(fScale, fScale, 1);</code></pre></div></details>
+<details><summary>تمرين: مربع أحمر بيتحرك + أزرق ثابت (Push/Pop)</summary><div class="code"><button class="cp" type="button">نسخ</button><pre dir="ltr"><code>// red square: moves with the keyboard
+glPushMatrix();
+    glTranslatef(fXPos, fYPos, 0);
+    glRotatef(fRot, 0, 0, 1);
+    glColor3f(1, 0, 0);
+    Rect(-20, -20, 20, 20);
+glPopMatrix();
+
+// blue square: fixed at (60, 60), NOT affected by the moves above
+glPushMatrix();
+    glTranslatef(60, 60, 0);
+    glColor3f(0, 0, 1);
+    Rect(-10, -10, 10, 10);
+glPopMatrix();</code></pre></div></details>
+</section>
+<h2 class="part">🧰 إضافات للعملي</h2>
+<section id="setup"><h2>1 · تجهيز مشروع جديد في Visual Studio</h2><ol>
+<li>افتح Visual Studio ← <b>Create a new project</b> ← اختار <b>Empty Project</b> (C++) ← اكتب الاسم ← <b>Create</b>.</li>
+<li>في <b>Solution Explorer</b>: كليك يمين على <b>Source Files</b> ← <b>Add</b> ← <b>New Item</b> ← <b>C++ File</b> ← سمّيه <code dir="ltr">main.cpp</code>.</li>
+<li>من الشريط اللي فوق غيّر <b>x64</b> لـ <b>x86</b> (لأن GLUT 3.7.6 مكتبة 32-bit).</li>
+<li>كليك يمين على اسم المشروع ← <b>Properties</b>. خلّي فوق: <b>Configuration = All Configurations</b> و <b>Platform = Win32</b>. بعدين:</li></ol>
+<div class="tw"><table><thead><tr><th>المكان</th><th>بتكتب إيه</th></tr></thead><tbody><tr><td>C/C++ ← General ← <b>Additional Include Directories</b></td><td>مسار الفولدر اللي جواه فولدر <code dir="ltr">gl</code> (اللي فيه <code dir="ltr">glut.h</code>)</td></tr><tr><td>Linker ← General ← <b>Additional Library Directories</b></td><td>مسار الفولدر اللي فيه <code dir="ltr">glut32.lib</code></td></tr><tr><td>Linker ← Input ← <b>Additional Dependencies</b></td><td>زوّد في الأول: <code dir="ltr">opengl32.lib;glu32.lib;glut32.lib;</code></td></tr></tbody></table></div>
+<ol start="5"><li>حط ملف <code dir="ltr">glut32.dll</code> جنب الـ <code dir="ltr">.exe</code> (فولدر <code dir="ltr">Debug</code> جوه المشروع)، أو في <code dir="ltr">C:\Windows\SysWOW64</code>.</li>
+<li>شغّل بـ <kbd>Ctrl</kbd> + <kbd>F5</kbd>.</li></ol>
+<div class="note">💡 بديل للخطوة بتاعة <b>Additional Dependencies</b>: اكتب السطور دي في أول <code dir="ltr">main.cpp</code>:</div><div class="code"><button class="cp" type="button">نسخ</button><pre dir="ltr"><code>#pragma comment(lib, &quot;opengl32.lib&quot;)
+#pragma comment(lib, &quot;glu32.lib&quot;)
+#pragma comment(lib, &quot;glut32.lib&quot;)</code></pre></div>
+<div class="note warn">⚠️ لو بتستخدم <b>freeglut</b> أو NuGet package اسمه <b>nupengl.core</b> بدل GLUT 3.7.6: نزّله من <b>Project ← Manage NuGet Packages</b> وهو بيعمل الإعدادات لوحده، وساعتها x64 ينفع عادي.</div></section>
+<section id="tpl"><h2>2 · القالب الجاهز (ابدأ منه أي تمرين)</h2>
+<p>Double buffer + كيبورد: <kbd>W A S D</kbd> أو الأسهم للتحريك، <kbd>Q</kbd> <kbd>E</kbd> للف، <kbd>Z</kbd> <kbd>X</kbd> للتكبير والتصغير، <kbd>R</kbd> يرجّع كل حاجة، <kbd>Esc</kbd> يقفل.</p>
+<div class="code"><div class="ct">main.cpp — template (Section 3 style)</div><button class="cp" type="button">نسخ</button><pre dir="ltr"><code>#include &lt;windows.h&gt;
+#include &lt;stdlib.h&gt;
+#include &lt;gl/gl.h&gt;
+#include &lt;gl/glut.h&gt;
+
+// ===== global variables =====
+float fXPos = 0, fYPos = 0;   // position
+float fRot = 0;               // angle (degrees)
+float fScale = 1;             // size
+
+// ===== prototypes =====
+void InitGraphics(int argc, char* argv[]);
+void SetTransformations();
+void OnDisplay();
+void OnKeyPress(unsigned char key, int x, int y);
+void OnSpecialKeyPress(int key, int x, int y);
+
+int main(int argc, char* argv[]) {
+    InitGraphics(argc, argv);
+    return 0;
+}
+
+void InitGraphics(int argc, char* argv[]) {
+    glutInit(&amp;argc, argv);
+    glutInitDisplayMode(GLUT_DOUBLE | GLUT_RGBA);
+    glutInitWindowPosition(100, 100);
+    glutInitWindowSize(600, 600);
+    glutCreateWindow(&quot;OpenGL Lab&quot;);
+    glutDisplayFunc(OnDisplay);
+    glutIdleFunc(OnDisplay);
+    glutKeyboardFunc(OnKeyPress);
+    glutSpecialFunc(OnSpecialKeyPress);
+    SetTransformations();
+    glutMainLoop();
+}
+
+void SetTransformations() {
+    glMatrixMode(GL_PROJECTION);
+    glLoadIdentity();
+    gluOrtho2D(-100, 100, -100, 100);   // Left, Right, Bottom, Top
+    glMatrixMode(GL_MODELVIEW);
+}
+
+void OnDisplay() {
+    glLoadIdentity();
+    glClearColor(1, 1, 1, 1);           // white background
+    glClear(GL_COLOR_BUFFER_BIT);
+
+    glTranslatef(fXPos, fYPos, 0);      // 1. move
+    glRotatef(fRot, 0, 0, 1);           // 2. rotate
+    glScalef(fScale, fScale, 1);        // 3. scale
+
+    glBegin(GL_QUADS);                  // red square 100 x 100
+        glColor3f(1, 0, 0);
+        glVertex2f(-50, -50);
+        glVertex2f( 50, -50);
+        glVertex2f( 50,  50);
+        glVertex2f(-50,  50);
+    glEnd();
+
+    glutSwapBuffers();
+}
+
+void OnKeyPress(unsigned char key, int x, int y) {
+    if (key == 27) exit(0);             // Esc
+    switch (key) {
+        case &#x27;a&#x27;: case &#x27;A&#x27;: fXPos -= 0.5; break;
+        case &#x27;d&#x27;: case &#x27;D&#x27;: fXPos += 0.5; break;
+        case &#x27;w&#x27;: case &#x27;W&#x27;: fYPos += 0.5; break;
+        case &#x27;s&#x27;: case &#x27;S&#x27;: fYPos -= 0.5; break;
+        case &#x27;e&#x27;: case &#x27;E&#x27;: fRot  += 1;   break;
+        case &#x27;q&#x27;: case &#x27;Q&#x27;: fRot  -= 1;   break;
+        case &#x27;z&#x27;: case &#x27;Z&#x27;: fScale += 0.05; break;
+        case &#x27;x&#x27;: case &#x27;X&#x27;: if (fScale &gt; 0.1) fScale -= 0.05; break;
+        case &#x27;r&#x27;: case &#x27;R&#x27;: fXPos = fYPos = fRot = 0; fScale = 1; break;
+    }
+}
+
+void OnSpecialKeyPress(int key, int x, int y) {
+    switch (key) {
+        case GLUT_KEY_LEFT:  fXPos -= 0.5; break;
+        case GLUT_KEY_RIGHT: fXPos += 0.5; break;
+        case GLUT_KEY_UP:    fYPos += 0.5; break;
+        case GLUT_KEY_DOWN:  fYPos -= 0.5; break;
+    }
+}</code></pre></div>
+<details><summary>نسخة Single Buffer (زي Section 2، من غير كيبورد)</summary>
+<div class="code"><div class="ct">main.cpp — single buffer</div><button class="cp" type="button">نسخ</button><pre dir="ltr"><code>#include &lt;windows.h&gt;
+#include &lt;gl/gl.h&gt;
+#include &lt;gl/glut.h&gt;
+
+void OnDisplay();          // prototype
+
+void InitGraphics(int argc, char* argv[]) {
+    glutInit(&amp;argc, argv);
+    glutInitDisplayMode(GLUT_SINGLE | GLUT_RGBA);
+    glutInitWindowPosition(100, 100);
+    glutInitWindowSize(600, 600);
+    glutCreateWindow(&quot;OpenGL Lab&quot;);
+    glutDisplayFunc(OnDisplay);
+    glutMainLoop();
+}
+
+void SetTransformations() {
+    glMatrixMode(GL_PROJECTION);
+    glLoadIdentity();
+    gluOrtho2D(-100, 100, -100, 100);
+}
+
+void OnDisplay() {
+    glClearColor(1, 1, 1, 1);
+    glClear(GL_COLOR_BUFFER_BIT);
+    SetTransformations();
+    glBegin(GL_TRIANGLES);
+        glColor3f(1, 0, 0);
+        glVertex3f(-50, -50, 0);
+        glVertex3f( 50, -50, 0);
+        glVertex3f(  0,  50, 0);
+    glEnd();
+    glFlush();
+}
+
+int main(int argc, char* argv[]) {
+    InitGraphics(argc, argv);
+    return 0;
+}</code></pre></div>
+</details></section>
+<section id="ref"><h2>3 · الأوامر (Reference)</h2><h3>GLUT: النافذة والأحداث</h3>
+<div class="tw"><table><thead><tr><th>الأمر</th><th>بيعمل إيه</th></tr></thead><tbody><tr><td dir=ltr class=en>glutInit(&argc, argv);</td><td>يشغّل GLUT، أول أمر</td></tr><tr><td dir=ltr class=en>glutInitDisplayMode(GLUT_DOUBLE | GLUT_RGBA);</td><td>نوع العرض. SINGLE ← glFlush · DOUBLE ← glutSwapBuffers</td></tr><tr><td dir=ltr class=en>glutInitWindowPosition(100, 100);</td><td>مكان النافذة من شمال ومن فوق</td></tr><tr><td dir=ltr class=en>glutInitWindowSize(600, 600);</td><td>العرض والطول بالبكسل</td></tr><tr><td dir=ltr class=en>glutCreateWindow("Title");</td><td>يعمل النافذة</td></tr><tr><td dir=ltr class=en>glutDisplayFunc(OnDisplay);</td><td>دالة الرسم (الاسم من غير ())</td></tr><tr><td dir=ltr class=en>glutIdleFunc(OnDisplay);</td><td>يعيد الرسم على طول</td></tr><tr><td dir=ltr class=en>glutKeyboardFunc(OnKeyPress);</td><td>الحروف و Esc</td></tr><tr><td dir=ltr class=en>glutSpecialFunc(OnSpecialKeyPress);</td><td>الأسهم و F1..F12</td></tr><tr><td dir=ltr class=en>glutMouseFunc(OnMouse);</td><td>كليك الماوس</td></tr><tr><td dir=ltr class=en>glutMotionFunc(OnDrag);</td><td>الماوس وهو متحرك والزرار مدسوس</td></tr><tr><td dir=ltr class=en>glutReshapeFunc(OnReshape);</td><td>لما حجم النافذة يتغير</td></tr><tr><td dir=ltr class=en>glutTimerFunc(16, OnTimer, 0);</td><td>ينادي دالة بعد ms معينة (للحركة)</td></tr><tr><td dir=ltr class=en>glutPostRedisplay();</td><td>اطلب إعادة رسم</td></tr><tr><td dir=ltr class=en>glutSwapBuffers();</td><td>اعرض الـ frame (DOUBLE)</td></tr><tr><td dir=ltr class=en>glutMainLoop();</td><td>اللفّة اللي مالهاش آخر، آخر سطر</td></tr><tr><td dir=ltr class=en>glutGet(GLUT_WINDOW_WIDTH)</td><td>عرض النافذة الحالي</td></tr></tbody></table></div>
+<h3>الإسقاط والمسح</h3>
+<div class="tw"><table><thead><tr><th>الأمر</th><th>بيعمل إيه</th></tr></thead><tbody><tr><td dir=ltr class=en>glMatrixMode(GL_PROJECTION);</td><td>اشتغل على مصفوفة الإسقاط</td></tr><tr><td dir=ltr class=en>glLoadIdentity();</td><td>صفّر المصفوفة</td></tr><tr><td dir=ltr class=en>gluOrtho2D(L, R, B, T);</td><td>حدود الشبكة: شمال، يمين، تحت، فوق</td></tr><tr><td dir=ltr class=en>glMatrixMode(GL_MODELVIEW);</td><td>ارجع لمصفوفة الأشكال</td></tr><tr><td dir=ltr class=en>glViewport(0, 0, w, h);</td><td>الجزء من النافذة اللي بيترسم فيه</td></tr><tr><td dir=ltr class=en>glClearColor(r, g, b, a);</td><td>يختار لون الخلفية</td></tr><tr><td dir=ltr class=en>glClear(GL_COLOR_BUFFER_BIT);</td><td>يمسح بيه</td></tr><tr><td dir=ltr class=en>glFlush();</td><td>اعرض (SINGLE)</td></tr></tbody></table></div>
+<h3>الرسم</h3>
+<div class="tw"><table><thead><tr><th>الأمر</th><th>بيعمل إيه</th></tr></thead><tbody><tr><td dir=ltr class=en>glBegin(GL_TRIANGLES); ... glEnd();</td><td>بداية ونهاية الشكل</td></tr><tr><td dir=ltr class=en>glVertex2f(x, y);  glVertex3f(x, y, 0);</td><td>نقطة (float)</td></tr><tr><td dir=ltr class=en>glVertex2i(x, y);</td><td>نقطة (int)، للخوارزميات</td></tr><tr><td dir=ltr class=en>glColor3f(r, g, b);</td><td>لون من 0 لـ 1</td></tr><tr><td dir=ltr class=en>glColor3ub(255, 0, 0);</td><td>لون من 0 لـ 255</td></tr><tr><td dir=ltr class=en>glPointSize(5);</td><td>حجم النقطة، قبل glBegin</td></tr><tr><td dir=ltr class=en>glLineWidth(3);</td><td>عرض الخط، قبل glBegin</td></tr><tr><td dir=ltr class=en>glRasterPos2f(x, y);</td><td>مكان الكتابة</td></tr><tr><td dir=ltr class=en>glutBitmapCharacter(GLUT_BITMAP_HELVETICA_18, c);</td><td>يكتب حرف</td></tr></tbody></table></div>
+<h3>الـ Primitives</h3>
+<div class="tw"><table><thead><tr><th>النوع</th><th>بيعمل إيه</th></tr></thead><tbody><tr><td dir=ltr class=en>GL_POINTS</td><td>نقطة عند كل vertex</td></tr><tr><td dir=ltr class=en>GL_LINES</td><td>كل 2 نقط = خط</td></tr><tr><td dir=ltr class=en>GL_LINE_STRIP</td><td>خط متصل</td></tr><tr><td dir=ltr class=en>GL_LINE_LOOP</td><td>خط متصل ومقفول</td></tr><tr><td dir=ltr class=en>GL_TRIANGLES</td><td>كل 3 نقط = مثلث</td></tr><tr><td dir=ltr class=en>GL_TRIANGLE_STRIP</td><td>مثلثات لازقة في بعض</td></tr><tr><td dir=ltr class=en>GL_TRIANGLE_FAN</td><td>مثلثات حوالين أول نقطة (للدايرة)</td></tr><tr><td dir=ltr class=en>GL_QUADS</td><td>كل 4 نقط = رباعي</td></tr><tr><td dir=ltr class=en>GL_POLYGON</td><td>شكل واحد مليان (محدّب)</td></tr></tbody></table></div>
+<h3>الألوان</h3>
+<div class="tw"><table><thead><tr><th>اللون</th><th>glColor3f</th><th>اللون</th><th>glColor3f</th></tr></thead><tbody><tr><td>🔴 أحمر</td><td dir=ltr class=en>1, 0, 0</td><td>⚫ أسود</td><td dir=ltr class=en>0, 0, 0</td></tr><tr><td>🟢 أخضر</td><td dir=ltr class=en>0, 1, 0</td><td>⚪ أبيض</td><td dir=ltr class=en>1, 1, 1</td></tr><tr><td>🔵 أزرق</td><td dir=ltr class=en>0, 0, 1</td><td>🟡 أصفر</td><td dir=ltr class=en>1, 1, 0</td></tr><tr><td>🟠 برتقاني</td><td dir=ltr class=en>1, 0.5, 0</td><td>🩶 رمادي</td><td dir=ltr class=en>0.5, 0.5, 0.5</td></tr><tr><td>🟣 بنفسجي</td><td dir=ltr class=en>0.5, 0, 0.5</td><td>🩵 سماوي</td><td dir=ltr class=en>0, 1, 1</td></tr><tr><td>🩷 وردي</td><td dir=ltr class=en>1, 0.75, 0.8</td><td>🟤 بني</td><td dir=ltr class=en>0.55, 0.27, 0.07</td></tr></tbody></table></div>
+</section>
+<section id="shapes"><h2>4 · أشكال جاهزة</h2><p>حط الدوال دي <b>فوق</b> <code dir="ltr">OnDisplay</code> واستخدمها جواها.</p>
+<h3>مستطيل</h3><div class="code"><button class="cp" type="button">نسخ</button><pre dir="ltr"><code>// filled rectangle: (x1,y1) bottom-left, (x2,y2) top-right
+void Rect(float x1, float y1, float x2, float y2) {
+    glBegin(GL_QUADS);
+        glVertex2f(x1, y1);
+        glVertex2f(x2, y1);
+        glVertex2f(x2, y2);
+        glVertex2f(x1, y2);
+    glEnd();
+}
+
+// border only
+void RectOutline(float x1, float y1, float x2, float y2) {
+    glBegin(GL_LINE_LOOP);
+        glVertex2f(x1, y1);
+        glVertex2f(x2, y1);
+        glVertex2f(x2, y2);
+        glVertex2f(x1, y2);
+    glEnd();
+}</code></pre></div>
+<h3>دايرة وقطع ناقص</h3><div class="code"><button class="cp" type="button">نسخ</button><pre dir="ltr"><code>#include &lt;math.h&gt;   // at the top of the file
+
+// filled circle
+void Circle(float cx, float cy, float r) {
+    glBegin(GL_TRIANGLE_FAN);
+        glVertex2f(cx, cy);                         // center
+        for (int i = 0; i &lt;= 40; i++) {
+            float a = i * 2 * 3.14159f / 40;        // angle
+            glVertex2f(cx + r * cos(a), cy + r * sin(a));
+        }
+    glEnd();
+}
+
+// circle border only
+void CircleOutline(float cx, float cy, float r) {
+    glBegin(GL_LINE_LOOP);
+        for (int i = 0; i &lt; 40; i++) {
+            float a = i * 2 * 3.14159f / 40;
+            glVertex2f(cx + r * cos(a), cy + r * sin(a));
+        }
+    glEnd();
+}
+
+// ellipse = circle with two radii
+void Ellipse(float cx, float cy, float rx, float ry) {
+    glBegin(GL_TRIANGLE_FAN);
+        glVertex2f(cx, cy);
+        for (int i = 0; i &lt;= 40; i++) {
+            float a = i * 2 * 3.14159f / 40;
+            glVertex2f(cx + rx * cos(a), cy + ry * sin(a));
+        }
+    glEnd();
+}</code></pre></div>
+<h3>مثلث ومثلث متدرّج</h3><div class="code"><button class="cp" type="button">نسخ</button><pre dir="ltr"><code>// triangle
+glColor3f(1, 0, 0);
+glBegin(GL_TRIANGLES);
+    glVertex2f(-50, -50);
+    glVertex2f( 50, -50);
+    glVertex2f(  0,  50);
+glEnd();
+
+// gradient triangle (each vertex has a color)
+glBegin(GL_TRIANGLES);
+    glColor3f(1, 0, 0); glVertex2f(-50, -50);
+    glColor3f(0, 1, 0); glVertex2f( 50, -50);
+    glColor3f(0, 0, 1); glVertex2f(  0,  50);
+glEnd();</code></pre></div>
+<h3>نقط وخطوط ومحاور</h3><div class="code"><button class="cp" type="button">نسخ</button><pre dir="ltr"><code>// points
+glPointSize(8);                 // BEFORE glBegin
+glBegin(GL_POINTS);
+    glVertex2f(-50, 0);
+    glVertex2f( 50, 0);
+glEnd();
+
+// x and y axes
+glLineWidth(2);                 // BEFORE glBegin
+glColor3f(0.5f, 0.5f, 0.5f);
+glBegin(GL_LINES);
+    glVertex2f(-100, 0); glVertex2f(100, 0);   // x axis
+    glVertex2f(0, -100); glVertex2f(0, 100);   // y axis
+glEnd();
+
+// connected lines (zig-zag)
+glBegin(GL_LINE_STRIP);
+    glVertex2f(-60, -40);
+    glVertex2f(-20,  40);
+    glVertex2f( 20, -40);
+    glVertex2f( 60,  40);
+glEnd();</code></pre></div>
+<h3>شكل كتير الأضلاع</h3><div class="code"><button class="cp" type="button">نسخ</button><pre dir="ltr"><code>// any convex shape with many corners (hexagon here)
+glBegin(GL_POLYGON);
+    for (int i = 0; i &lt; 6; i++) {
+        float a = i * 2 * 3.14159f / 6;
+        glVertex2f(40 * cos(a), 40 * sin(a));
+    }
+glEnd();</code></pre></div>
+<h3>كتابة على الشاشة</h3><div class="code"><button class="cp" type="button">نسخ</button><pre dir="ltr"><code>// write text on the screen
+void DrawText(float x, float y, const char* s) {
+    glRasterPos2f(x, y);                 // start position
+    while (*s) {
+        glutBitmapCharacter(GLUT_BITMAP_HELVETICA_18, *s);
+        s++;
+    }
+}
+
+// usage inside OnDisplay:
+glColor3f(0, 0, 0);
+DrawText(-90, 85, &quot;Score: 10&quot;);</code></pre></div>
+</section>
+<section id="trans"><h2>5 · التحريك واللف والتكبير</h2>
+<div class="tw"><table><thead><tr><th>الأمر</th><th>مثال</th><th>ملاحظة</th></tr></thead><tbody><tr><td><code dir="ltr">glTranslatef</code></td><td><code dir="ltr">glTranslatef(40, 25, 0);</code></td><td>z = 0</td></tr><tr><td><code dir="ltr">glRotatef</code></td><td><code dir="ltr">glRotatef(30, 0, 0, 1);</code></td><td>بالدرجات، عكس عقارب الساعة</td></tr><tr><td><code dir="ltr">glScalef</code></td><td><code dir="ltr">glScalef(1.5, 0.5, 1);</code></td><td>z = 1 مش 0</td></tr><tr><td><code dir="ltr">glPushMatrix</code></td><td><code dir="ltr">glPushMatrix();</code></td><td>احفظ</td></tr><tr><td><code dir="ltr">glPopMatrix</code></td><td><code dir="ltr">glPopMatrix();</code></td><td>رجّع</td></tr></tbody></table></div>
+<div class="note">📌 الترتيب: <b>Translate ← Rotate ← Scale</b> عشان الشكل يلف ويكبر حوالين <b>مركزه هو</b>. ولازم <code dir="ltr">glLoadIdentity()</code> في أول <code dir="ltr">OnDisplay</code>.</div>
+<h3>شكلين: واحد بيتحرك وواحد ثابت</h3><div class="code"><button class="cp" type="button">نسخ</button><pre dir="ltr"><code>// red square: moves with the keyboard
+glPushMatrix();
+    glTranslatef(fXPos, fYPos, 0);
+    glRotatef(fRot, 0, 0, 1);
+    glColor3f(1, 0, 0);
+    Rect(-20, -20, 20, 20);
+glPopMatrix();
+
+// blue square: fixed at (60, 60), NOT affected by the moves above
+glPushMatrix();
+    glTranslatef(60, 60, 0);
+    glColor3f(0, 0, 1);
+    Rect(-10, -10, 10, 10);
+glPopMatrix();</code></pre></div>
+<h3>اللف حوالين نقطة معينة</h3><div class="code"><button class="cp" type="button">نسخ</button><pre dir="ltr"><code>// rotate a shape around ANY point (px, py)
+glPushMatrix();
+    glTranslatef(px, py, 0);       // 3. go back
+    glRotatef(angle, 0, 0, 1);     // 2. rotate
+    glTranslatef(-px, -py, 0);     // 1. move the point to the origin
+    // draw the shape here with its normal coordinates
+glPopMatrix();</code></pre></div>
+<h3>النافذة متمطّش لما تكبّرها</h3><div class="code"><button class="cp" type="button">نسخ</button><pre dir="ltr"><code>// keep shapes from stretching when the window is resized
+void OnReshape(int w, int h) {
+    glViewport(0, 0, w, h);
+    glMatrixMode(GL_PROJECTION);
+    glLoadIdentity();
+    float r = (float)w / h;
+    if (w &gt;= h) gluOrtho2D(-100 * r, 100 * r, -100, 100);
+    else        gluOrtho2D(-100, 100, -100 / r, 100 / r);
+    glMatrixMode(GL_MODELVIEW);
+}
+
+// in InitGraphics:
+glutReshapeFunc(OnReshape);</code></pre></div></section>
+<section id="input"><h2>6 · الكيبورد والماوس</h2>
+<div class="tw"><table><thead><tr><th>المفتاح</th><th>بيوصل لـ</th><th>القيمة</th></tr></thead><tbody><tr><td>الحروف والأرقام</td><td>OnKeyPress</td><td><code dir="ltr">&#x27;a&#x27;  &#x27;A&#x27;  &#x27;1&#x27;</code></td></tr><tr><td>Esc</td><td>OnKeyPress</td><td><code dir="ltr">27</code></td></tr><tr><td>Enter</td><td>OnKeyPress</td><td><code dir="ltr">13</code></td></tr><tr><td>Space</td><td>OnKeyPress</td><td><code dir="ltr">&#x27; &#x27;</code></td></tr><tr><td>الأسهم</td><td>OnSpecialKeyPress</td><td><code dir="ltr">GLUT_KEY_LEFT / RIGHT / UP / DOWN</code></td></tr><tr><td>F1 … F12</td><td>OnSpecialKeyPress</td><td><code dir="ltr">GLUT_KEY_F1 …</code></td></tr><tr><td>زرار الماوس</td><td>OnMouse</td><td><code dir="ltr">GLUT_LEFT_BUTTON / GLUT_RIGHT_BUTTON</code></td></tr><tr><td>حالة الزرار</td><td>OnMouse</td><td><code dir="ltr">GLUT_DOWN / GLUT_UP</code></td></tr></tbody></table></div>
+<h3>الماوس</h3><div class="code"><button class="cp" type="button">نسخ</button><pre dir="ltr"><code>void OnMouse(int button, int state, int x, int y);   // prototype
+
+// in InitGraphics:
+glutMouseFunc(OnMouse);
+
+void OnMouse(int button, int state, int x, int y) {
+    if (button == GLUT_LEFT_BUTTON &amp;&amp; state == GLUT_DOWN) {
+        // window pixels -&gt; gluOrtho2D(-100, 100, -100, 100)
+        int w = glutGet(GLUT_WINDOW_WIDTH), h = glutGet(GLUT_WINDOW_HEIGHT);
+        fXPos = -100 + x * 200.0f / w;
+        fYPos =  100 - y * 200.0f / h;   // mouse y starts from the TOP
+    }
+    if (button == GLUT_RIGHT_BUTTON &amp;&amp; state == GLUT_DOWN) {
+        fRot += 45;
+    }
+}</code></pre></div>
+<div class="note warn">⚠️ الماوس بيدّي <b>بكسل</b> و y بتبدأ من <b>فوق</b>، فلازم تحوّلها لإحداثيات <code dir="ltr">gluOrtho2D</code> زي الكود اللي فوق.</div></section>
+<section id="anim"><h2>7 · الحركة (Animation)</h2>
+<h3>Timer بدل Idle</h3><p><code dir="ltr">glutTimerFunc</code> سرعته ثابتة على كل الأجهزة، أما <code dir="ltr">glutIdleFunc</code> سرعته على حسب الجهاز.</p><div class="code"><button class="cp" type="button">نسخ</button><pre dir="ltr"><code>void OnTimer(int value);                       // prototype
+
+// in InitGraphics (instead of glutIdleFunc):
+glutTimerFunc(16, OnTimer, 0);                 // 16 ms = about 60 fps
+
+void OnTimer(int value) {
+    fRot += 2;                                 // change something every frame
+    if (fRot &gt;= 360) fRot -= 360;
+    glutPostRedisplay();                       // ask for a redraw
+    glutTimerFunc(16, OnTimer, 0);             // call me again
+}</code></pre></div>
+<h3>برنامج كامل: كورة بتخبط في الحيطان + طاحونة بتلف</h3><p><kbd>Space</kbd> وقف/شغّل، كليك شمال ينقل الكورة.</p>
+<div class="code"><div class="ct">main.cpp — bouncing ball + windmill</div><button class="cp" type="button">نسخ</button><pre dir="ltr"><code>#include &lt;windows.h&gt;
+#include &lt;stdlib.h&gt;
+#include &lt;math.h&gt;
+#include &lt;gl/gl.h&gt;
+#include &lt;gl/glut.h&gt;
+
+float ballX = 0, ballY = 0;     // ball position
+float vx = 1.2f, vy = 0.8f;     // ball speed
+float bladeAngle = 0;           // windmill angle
+bool paused = false;
+
+void InitGraphics(int argc, char* argv[]);
+void SetTransformations();
+void OnDisplay();
+void OnTimer(int value);
+void OnKeyPress(unsigned char key, int x, int y);
+void OnMouse(int button, int state, int x, int y);
+
+int main(int argc, char* argv[]) {
+    InitGraphics(argc, argv);
+    return 0;
+}
+
+void InitGraphics(int argc, char* argv[]) {
+    glutInit(&amp;argc, argv);
+    glutInitDisplayMode(GLUT_DOUBLE | GLUT_RGBA);
+    glutInitWindowPosition(100, 100);
+    glutInitWindowSize(600, 600);
+    glutCreateWindow(&quot;Animation&quot;);
+    glutDisplayFunc(OnDisplay);
+    glutKeyboardFunc(OnKeyPress);
+    glutMouseFunc(OnMouse);
+    glutTimerFunc(16, OnTimer, 0);      // ~60 frames per second
+    SetTransformations();
+    glutMainLoop();
+}
+
+void SetTransformations() {
+    glMatrixMode(GL_PROJECTION);
+    glLoadIdentity();
+    gluOrtho2D(-100, 100, -100, 100);
+    glMatrixMode(GL_MODELVIEW);
+}
+
+void Circle(float cx, float cy, float r) {
+    glBegin(GL_TRIANGLE_FAN);
+        glVertex2f(cx, cy);
+        for (int i = 0; i &lt;= 40; i++) {
+            float a = i * 2 * 3.14159f / 40;
+            glVertex2f(cx + r * cos(a), cy + r * sin(a));
+        }
+    glEnd();
+}
+
+void Rect(float x1, float y1, float x2, float y2) {
+    glBegin(GL_QUADS);
+        glVertex2f(x1, y1); glVertex2f(x2, y1);
+        glVertex2f(x2, y2); glVertex2f(x1, y2);
+    glEnd();
+}
+
+void OnDisplay() {
+    glLoadIdentity();
+    glClearColor(0.85f, 0.93f, 1, 1);
+    glClear(GL_COLOR_BUFFER_BIT);
+
+    // windmill tower (fixed)
+    glColor3f(0.45f, 0.3f, 0.2f);
+    Rect(-62, -100, -58, -40);
+
+    // windmill blades: rotate around the hub (-60, -40)
+    glPushMatrix();
+        glTranslatef(-60, -40, 0);
+        glRotatef(bladeAngle, 0, 0, 1);
+        glColor3f(0.2f, 0.2f, 0.25f);
+        for (int i = 0; i &lt; 4; i++) {
+            glRotatef(90, 0, 0, 1);
+            Rect(0, -2, 25, 2);
+        }
+    glPopMatrix();
+
+    // bouncing ball
+    glPushMatrix();
+        glTranslatef(ballX, ballY, 0);
+        glColor3f(1, 0.3f, 0.2f);
+        Circle(0, 0, 8);
+    glPopMatrix();
+
+    glutSwapBuffers();
+}
+
+void OnTimer(int value) {
+    if (!paused) {
+        ballX += vx;
+        ballY += vy;
+        if (ballX &gt; 92 || ballX &lt; -92) vx = -vx;   // hit left / right wall
+        if (ballY &gt; 92 || ballY &lt; -92) vy = -vy;   // hit top / bottom wall
+        bladeAngle += 2;
+        if (bladeAngle &gt;= 360) bladeAngle -= 360;
+    }
+    glutPostRedisplay();
+    glutTimerFunc(16, OnTimer, 0);      // call me again
+}
+
+void OnKeyPress(unsigned char key, int x, int y) {
+    if (key == 27) exit(0);
+    if (key == &#x27; &#x27;) paused = !paused;   // Space = pause / play
+}
+
+// mouse click: move the ball to the click point
+void OnMouse(int button, int state, int x, int y) {
+    if (button == GLUT_LEFT_BUTTON &amp;&amp; state == GLUT_DOWN) {
+        int w = glutGet(GLUT_WINDOW_WIDTH), h = glutGet(GLUT_WINDOW_HEIGHT);
+        ballX = -100 + x * 200.0f / w;
+        ballY =  100 - y * 200.0f / h;   // mouse y starts from the TOP
+    }
+}</code></pre></div>
+</section>
+<section id="algo"><h2>8 · خوارزميات الرسم (من المحاضرات)</h2>
+<p>برنامج واحد فيه الأربعة: <b>DDA</b> و <b>Bresenham</b> و <b>Midpoint Circle</b> و <b>Midpoint Ellipse</b>. دوس <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> <kbd>4</kbd> تبدّل بينهم.</p>
+<div class="note">📌 هنا <code dir="ltr">gluOrtho2D(0, 600, 0, 600)</code> عشان كل وحدة = بكسل، و (0,0) تحت شمال، وده اللي الخوارزميات بتفترضه.</div>
+<div class="code"><div class="ct">main.cpp — DDA · Bresenham · Midpoint Circle · Midpoint Ellipse</div><button class="cp" type="button">نسخ</button><pre dir="ltr"><code>#include &lt;windows.h&gt;
+#include &lt;stdlib.h&gt;
+#include &lt;math.h&gt;
+#include &lt;gl/gl.h&gt;
+#include &lt;gl/glut.h&gt;
+
+int mode = 1;   // 1 = DDA, 2 = Bresenham, 3 = Midpoint Circle, 4 = Midpoint Ellipse
+
+void InitGraphics(int argc, char* argv[]);
+void SetTransformations();
+void OnDisplay();
+void OnKeyPress(unsigned char key, int x, int y);
+
+int main(int argc, char* argv[]) {
+    InitGraphics(argc, argv);
+    return 0;
+}
+
+void InitGraphics(int argc, char* argv[]) {
+    glutInit(&amp;argc, argv);
+    glutInitDisplayMode(GLUT_SINGLE | GLUT_RGBA);
+    glutInitWindowPosition(100, 100);
+    glutInitWindowSize(600, 600);
+    glutCreateWindow(&quot;Line &amp; Circle Algorithms&quot;);
+    glutDisplayFunc(OnDisplay);
+    glutKeyboardFunc(OnKeyPress);
+    SetTransformations();
+    glutMainLoop();
+}
+
+void SetTransformations() {
+    glMatrixMode(GL_PROJECTION);
+    glLoadIdentity();
+    gluOrtho2D(0, 600, 0, 600);   // 1 unit = 1 pixel, (0,0) bottom-left
+    glMatrixMode(GL_MODELVIEW);
+}
+
+// ===== draw one pixel =====
+void setPixel(int x, int y) {
+    glBegin(GL_POINTS);
+        glVertex2i(x, y);
+    glEnd();
+}
+
+// ===== 1. DDA line =====
+void lineDDA(int x1, int y1, int x2, int y2) {
+    int dx = x2 - x1, dy = y2 - y1;
+    int steps = abs(dx) &gt; abs(dy) ? abs(dx) : abs(dy);
+    if (steps == 0) { setPixel(x1, y1); return; }
+    float xInc = dx / (float)steps;
+    float yInc = dy / (float)steps;
+    float x = x1, y = y1;
+    for (int k = 0; k &lt;= steps; k++) {
+        setPixel((int)(x + 0.5), (int)(y + 0.5));   // round
+        x += xInc;
+        y += yInc;
+    }
+}
+
+// ===== 2. Bresenham line (all slopes) =====
+void lineBresenham(int x1, int y1, int x2, int y2) {
+    int dx = abs(x2 - x1), dy = abs(y2 - y1);
+    int sx = (x2 &gt;= x1) ? 1 : -1;
+    int sy = (y2 &gt;= y1) ? 1 : -1;
+    int x = x1, y = y1;
+    if (dx &gt;= dy) {                 // |m| &lt;= 1 : step in x
+        int p = 2 * dy - dx;
+        for (int k = 0; k &lt;= dx; k++) {
+            setPixel(x, y);
+            x += sx;
+            if (p &lt; 0) p += 2 * dy;
+            else { y += sy; p += 2 * dy - 2 * dx; }
+        }
+    } else {                        // |m| &gt; 1 : step in y
+        int p = 2 * dx - dy;
+        for (int k = 0; k &lt;= dy; k++) {
+            setPixel(x, y);
+            y += sy;
+            if (p &lt; 0) p += 2 * dx;
+            else { x += sx; p += 2 * dx - 2 * dy; }
+        }
+    }
+}
+
+// ===== 3. Midpoint circle =====
+void plot8(int xc, int yc, int x, int y) {
+    setPixel(xc + x, yc + y); setPixel(xc - x, yc + y);
+    setPixel(xc + x, yc - y); setPixel(xc - x, yc - y);
+    setPixel(xc + y, yc + x); setPixel(xc - y, yc + x);
+    setPixel(xc + y, yc - x); setPixel(xc - y, yc - x);
+}
+
+void circleMidpoint(int xc, int yc, int r) {
+    int x = 0, y = r;
+    int p = 1 - r;
+    plot8(xc, yc, x, y);
+    while (x &lt; y) {
+        x++;
+        if (p &lt; 0) p += 2 * x + 1;
+        else { y--; p += 2 * (x - y) + 1; }
+        plot8(xc, yc, x, y);
+    }
+}
+
+// ===== 4. Midpoint ellipse =====
+void plot4(int xc, int yc, int x, int y) {
+    setPixel(xc + x, yc + y); setPixel(xc - x, yc + y);
+    setPixel(xc + x, yc - y); setPixel(xc - x, yc - y);
+}
+
+void ellipseMidpoint(int xc, int yc, int rx, int ry) {
+    float rx2 = rx * rx, ry2 = ry * ry;
+    float x = 0, y = ry;
+    float px = 0, py = 2 * rx2 * y;
+    // Region 1
+    float p1 = ry2 - rx2 * ry + 0.25f * rx2;
+    plot4(xc, yc, (int)x, (int)y);
+    while (px &lt; py) {
+        x++;
+        px += 2 * ry2;
+        if (p1 &lt; 0) p1 += ry2 + px;
+        else { y--; py -= 2 * rx2; p1 += ry2 + px - py; }
+        plot4(xc, yc, (int)x, (int)y);
+    }
+    // Region 2
+    float p2 = ry2 * (x + 0.5f) * (x + 0.5f) + rx2 * (y - 1) * (y - 1) - rx2 * ry2;
+    while (y &gt; 0) {
+        y--;
+        py -= 2 * rx2;
+        if (p2 &gt; 0) p2 += rx2 - py;
+        else { x++; px += 2 * ry2; p2 += rx2 - py + px; }
+        plot4(xc, yc, (int)x, (int)y);
+    }
+}
+
+void OnDisplay() {
+    glClearColor(1, 1, 1, 1);
+    glClear(GL_COLOR_BUFFER_BIT);
+    glPointSize(2);
+    glColor3f(0, 0, 1);
+
+    switch (mode) {
+        case 1: lineDDA(50, 50, 550, 400);          break;
+        case 2: lineBresenham(50, 550, 500, 80);    break;
+        case 3: circleMidpoint(300, 300, 200);      break;
+        case 4: ellipseMidpoint(300, 300, 250, 150); break;
+    }
+    glFlush();
+}
+
+void OnKeyPress(unsigned char key, int x, int y) {
+    if (key == 27) exit(0);
+    if (key &gt;= &#x27;1&#x27; &amp;&amp; key &lt;= &#x27;4&#x27;) {
+        mode = key - &#x27;0&#x27;;
+        glutPostRedisplay();   // redraw now
+    }
+}</code></pre></div>
+<h3>مختصر القوانين</h3>
+<div class="tw"><table><thead><tr><th>الخوارزمية</th><th>الفكرة</th></tr></thead><tbody><tr><td>DDA</td><td dir=ltr class=en>steps = max(|dx|, |dy|) · xInc = dx/steps · yInc = dy/steps · round</td></tr><tr><td>Bresenham (|m|≤1)</td><td dir=ltr class=en>p0 = 2dy − dx · p&lt;0: p += 2dy · else: y++, p += 2dy − 2dx</td></tr><tr><td>Midpoint Circle</td><td dir=ltr class=en>p0 = 1 − r · p&lt;0: p += 2x + 1 · else: y−−, p += 2(x − y) + 1 · 8-way symmetry</td></tr><tr><td>Midpoint Ellipse R1</td><td dir=ltr class=en>p1 = ry² − rx²·ry + ¼rx² · while 2ry²x &lt; 2rx²y</td></tr><tr><td>Midpoint Ellipse R2</td><td dir=ltr class=en>p2 = ry²(x+½)² + rx²(y−1)² − rx²ry² · while y &gt; 0 · 4-way symmetry</td></tr></tbody></table></div>
+</section>
+<section id="err"><h2>9 · أشهر الأخطاء وحلها</h2>
+<div class="tw"><table><thead><tr><th>الخطأ</th><th>السبب</th><th>الحل</th></tr></thead><tbody><tr><td><code dir="ltr">cannot open include file &#x27;GL/glut.h&#x27;</code></td><td>المسار غلط</td><td>صلّح Additional Include Directories</td></tr><tr><td><code dir="ltr">cannot open file &#x27;glut32.lib&#x27;</code></td><td>مسار الـ lib غلط</td><td>صلّح Additional Library Directories</td></tr><tr><td><code dir="ltr">unresolved external symbol __imp_glutInit</code></td><td>المكتبات مش مربوطة</td><td>Additional Dependencies أو #pragma</td></tr><tr><td><code dir="ltr">LNK2019 / LNK1104</code></td><td>x64 مع GLUT 32-bit</td><td>خلّي المشروع x86</td></tr><tr><td><code dir="ltr">glut32.dll was not found</code></td><td>الـ dll مش جنب الـ exe</td><td>حطه في فولدر Debug</td></tr><tr><td><code dir="ltr">&#x27;OnDisplay&#x27;: undeclared identifier</code></td><td>الدالة تحت اللي بيناديها</td><td>prototype فوق</td></tr><tr><td><code dir="ltr">exit: ambiguous call / redefinition</code></td><td>stdlib.h بعد glut.h</td><td>حط <code dir="ltr">#include &lt;stdlib.h&gt;</code> قبل <code dir="ltr">glut.h</code></td></tr><tr><td><code dir="ltr">C2381: exit: redefinition</code></td><td>نفس المشكلة</td><td>نفس الحل</td></tr><tr><td>النافذة فاضية</td><td>نسيت glFlush أو glutSwapBuffers</td><td>زوّد آخر OnDisplay</td></tr><tr><td>الشكل بيطير</td><td>نسيت glLoadIdentity</td><td>أول سطر في OnDisplay</td></tr><tr><td>الشكل مش ظاهر</td><td>النقط برّه gluOrtho2D</td><td>خليها جوه الحدود</td></tr><tr><td>الكيبورد مش بيأثر</td><td>نسيت glutIdleFunc / glutPostRedisplay</td><td>زوّد واحد منهم</td></tr><tr><td>الأسهم مش شغالة</td><td>في glutKeyboardFunc</td><td>glutSpecialFunc</td></tr><tr><td>flicker</td><td>GLUT_SINGLE مع حركة</td><td>GLUT_DOUBLE + glutSwapBuffers</td></tr><tr><td>مربع طالع مستطيل</td><td>النافذة 800×600 والشبكة مربعة</td><td>نافذة 600×600</td></tr><tr><td><code dir="ltr">glColor3f(255,0,0)</code></td><td>3f من 0 لـ 1</td><td>glColor3f(1,0,0)</td></tr></tbody></table></div>
+</section>
+<section id="vs"><h2>10 · اختصارات Visual Studio</h2>
+<div class="tw"><table><thead><tr><th>الاختصار</th><th>بيعمل إيه</th></tr></thead><tbody><tr><td dir=ltr class=en>Ctrl + F5</td><td>شغّل من غير Debug</td></tr><tr><td dir=ltr class=en>F5</td><td>شغّل بالـ Debug</td></tr><tr><td dir=ltr class=en>Ctrl + Shift + B</td><td>Build بس</td></tr><tr><td dir=ltr class=en>F9</td><td>Breakpoint</td></tr><tr><td dir=ltr class=en>F10 / F11</td><td>خطوة / ادخل جوه الدالة</td></tr><tr><td dir=ltr class=en>Ctrl + K, Ctrl + C</td><td>Comment</td></tr><tr><td dir=ltr class=en>Ctrl + K, Ctrl + U</td><td>Uncomment</td></tr><tr><td dir=ltr class=en>Ctrl + K, Ctrl + D</td><td>رتّب الكود</td></tr><tr><td dir=ltr class=en>Ctrl + Space</td><td>اقتراحات</td></tr><tr><td dir=ltr class=en>Ctrl + .</td><td>اقتراح حل للخطأ</td></tr><tr><td dir=ltr class=en>Ctrl + D</td><td>كرّر السطر</td></tr><tr><td dir=ltr class=en>Alt + ↑ / ↓</td><td>انقل السطر</td></tr></tbody></table></div>
+</section>
+<p class="sub" style="text-align:center">Eng Faris · Computer Graphics Lab</p></div>
+<script>
+document.querySelectorAll('.cp').forEach(b=>b.onclick=async()=>{const t=b.parentElement.querySelector('code').innerText;
+try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove()}
+b.textContent='اتنسخ ✓';b.classList.add('ok');setTimeout(()=>{b.textContent='نسخ';b.classList.remove('ok')},1500)});
+</script></body></html>
